@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taha.dev — Personal OS Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F6F3EA',
+        'ink': '#171A17',
+        'forest-green': '#1F6F50',
+        'tangerine': '#FF8A3D',
+        'on-tangerine': '#171A17',
+        'terminal-bg': '#171A17',
+        'terminal-fg': '#F6F3EA',
+        'terminal-success': '#6EBA96',
+        'primary': '#1F6F50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A5F3CC',
+        'on-primary-container': '#002114',
+        'secondary': '#FF8A3D',
+        'on-secondary': '#171A17',
+        'surface': '#F6F3EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EEE5',
+        'surface-container': '#EBE8DF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#171A17',
+        'on-surface-variant': '#3F4943',
+        'outline': '#171A17',
+        'outline-variant': '#C9C6BE',
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'window-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'window-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'window-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .paper-grid {
+      background-color: #F6F3EA;
+      background-image:
+        linear-gradient(to right, rgba(23, 26, 23, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 26, 23, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .os-window-shadow { box-shadow: 5px 5px 0 #171A17; }
+    .os-card-shadow { box-shadow: 3px 3px 0 #171A17; }
+    .os-btn-shadow {
+      box-shadow: 3px 3px 0 #171A17;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .os-btn-shadow:active:not(:disabled) {
+      transform: translate(2px, 2px) scale(0.97);
+      box-shadow: 1px 1px 0 #171A17;
+    }
+    .os-shadow-sm { box-shadow: 2px 2px 0 #171A17; }
+    .os-tap {
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .os-tap:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    @keyframes osWindowSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes osAppStagger {
+      from { opacity: 0; transform: translateY(10px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .os-window-slide-up {
+      animation: osWindowSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+    }
+    .os-app-stagger {
+      animation: osAppStagger 190ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) 1 both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .os-window-slide-up,
+      .os-app-stagger {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .os-btn-shadow,
+      .os-tap {
+        transition: none !important;
+      }
+      .os-btn-shadow:active:not(:disabled),
+      .os-tap:active:not(:disabled) {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grid text-ink font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile OS Header with Clock -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-sm bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">terminal</span>
+        </span>
+        <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">taha.dev</span>
+      </div>
+
+      <span class="font-label text-label-md text-on-surface-variant tabular-nums" id="ist-clock" data-design-text-token="label-md">IST 20:37</span>
+    </header>
+
+    <!-- Mobile Stacked Workspace -->
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg w-full max-w-md mx-auto">
+
+      <!-- Greeting & Availability Pill -->
+      <section aria-label="Greeting and status" class="flex flex-col items-start gap-sm">
+        <p class="font-title text-title-md text-ink" data-design-text-token="title-md">Hey, welcome to tahaOS</p>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Open to full stack and mobile roles</span>
+        </span>
+      </section>
+
+      <!-- Welcome Window with Full Width Buttons -->
+      <section aria-labelledby="window-title-welcome-mobile" class="os-window-slide-up w-full bg-surface-container-lowest border-2 border-ink rounded-md os-window-shadow overflow-hidden">
+        <!-- Window Title Bar -->
+        <div class="bg-surface-container border-b-2 border-ink px-md py-sm flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary border-2 border-ink inline-block" aria-hidden="true"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-primary border-2 border-ink inline-block" aria-hidden="true"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest border-2 border-ink inline-block" aria-hidden="true"></span>
+          </div>
+          <h2 id="window-title-welcome-mobile" class="font-label text-label-md text-ink" data-design-text-token="label-md">welcome.md</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">~/taha</span>
+        </div>
+
+        <!-- Window Body -->
+        <div class="p-lg flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-primary">Full stack and mobile developer, India</span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-ink text-balance">I build web and mobile products and <span class="bg-secondary text-on-secondary border-2 border-ink rounded-sm px-xs inline-block">ship them</span> live.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">React, React Native and FastAPI developer. Previously Founding Developer at JIME Developers.</p>
+          </div>
+
+          <!-- Full Width Buttons -->
+          <div class="flex flex-col gap-sm">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md bg-primary text-on-primary border-2 border-ink rounded-md os-btn-shadow font-label text-label-lg transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+              <span data-design-text-token="label-lg">See my projects</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md bg-surface-container-lowest text-ink border-2 border-ink rounded-md os-btn-shadow font-label text-label-lg transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+              <span data-design-text-token="label-lg">Say hello</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two by Two Stats Grid -->
+      <section aria-label="Highlights" class="grid grid-cols-2 gap-md items-stretch">
+        <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border-2 border-ink rounded-md os-card-shadow p-md flex flex-col justify-between gap-xs">
+          <h3 class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">3</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">live projects</p>
+        </article>
+
+        <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border-2 border-ink rounded-md os-card-shadow p-md flex flex-col justify-between gap-xs">
+          <h3 class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">100+</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">backend tests on MakerMemo</p>
+        </article>
+
+        <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border-2 border-ink rounded-md os-card-shadow p-md flex flex-col justify-between gap-xs">
+          <h3 class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">400+</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google Cloud labs</p>
+        </article>
+
+        <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border-2 border-ink rounded-md os-card-shadow p-md flex flex-col justify-between gap-xs">
+          <h3 class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">200+</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">students helped</p>
+        </article>
+      </section>
+
+      <!-- App Style Icons Grid (3x3) -->
+      <section aria-label="Apps and windows" class="flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Apps</span>
+
+        <nav aria-label="Portfolio apps" class="grid grid-cols-3 gap-md">
+          <button type="button" data-window-trigger="makermemo" style="--d: 40ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low border-2 border-ink flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">MakerMemo</span>
+          </button>
+
+          <button type="button" data-window-trigger="vibekit" style="--d: 70ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low border-2 border-ink flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">VibeKit</span>
+          </button>
+
+          <button type="button" data-window-trigger="securescope" style="--d: 100ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low border-2 border-ink flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">SecureScope</span>
+          </button>
+
+          <button type="button" data-window-trigger="experience" style="--d: 130ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low border-2 border-ink flex items-center justify-center text-ink">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Experience</span>
+          </button>
+
+          <button type="button" data-window-trigger="about" style="--d: 160ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low border-2 border-ink flex items-center justify-center text-ink">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">About</span>
+          </button>
+
+          <button type="button" data-window-trigger="stack" style="--d: 190ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low border-2 border-ink flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Stack</span>
+          </button>
+
+          <button type="button" data-window-trigger="resume" style="--d: 220ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low border-2 border-ink flex items-center justify-center text-ink">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Resume</span>
+          </button>
+
+          <button type="button" data-window-trigger="terminal" style="--d: 250ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-terminal-bg border-2 border-ink flex items-center justify-center text-terminal-success">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Terminal</span>
+          </button>
+
+          <button type="button" data-window-trigger="contact" style="--d: 280ms;" class="os-app-stagger os-tap w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="w-10 h-10 rounded-md bg-secondary border-2 border-ink flex items-center justify-center text-on-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            </span>
+            <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Contact</span>
+          </button>
+        </nav>
+      </section>
+
+    </main>
+
+    <!-- Compact Mobile OS Footer -->
+    <footer class="bg-surface-container-lowest border-t-2 border-ink px-lg py-sm flex items-center justify-between">
+      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">tahaOS v1.0</span>
+      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Patna, India</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById('ist-clock');
+      if (clockEl) {
+        function updateIST() {
+          try {
+            const now = new Date();
+            const timeStr = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            }).format(now);
+            clockEl.textContent = `IST ${timeStr}`;
+          } catch (e) {}
+        }
+        updateIST();
+        setInterval(updateIST, 1000);
+      }
+    })();
+  </script>
+
+
+
+</body></html>

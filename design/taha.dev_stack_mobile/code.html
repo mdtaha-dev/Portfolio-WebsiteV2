@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taha.dev — Stack (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F6F3EA',
+        'ink': '#171A17',
+        'forest-green': '#1F6F50',
+        'tangerine': '#FF8A3D',
+        'on-tangerine': '#171A17',
+        'terminal-bg': '#171A17',
+        'terminal-fg': '#F6F3EA',
+        'terminal-success': '#6EBA96',
+        'primary': '#1F6F50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A5F3CC',
+        'on-primary-container': '#002114',
+        'secondary': '#FF8A3D',
+        'on-secondary': '#171A17',
+        'surface': '#F6F3EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EEE5',
+        'surface-container': '#EBE8DF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#171A17',
+        'on-surface-variant': '#3F4943',
+        'outline': '#171A17',
+        'outline-variant': '#C9C6BE',
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'window-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'window-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'window-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .os-card-shadow { box-shadow: 3px 3px 0 #171A17; }
+    .os-shadow-sm { box-shadow: 2px 2px 0 #171A17; }
+    .os-tap {
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .os-tap:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    @keyframes osSheetSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .os-sheet-slide-up {
+      animation: osSheetSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .os-sheet-slide-up {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .os-tap {
+        transition: none !important;
+      }
+      .os-tap:active:not(:disabled) {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-ink font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="os-sheet-slide-up min-h-[884px] flex flex-col bg-surface-container-lowest" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Screen Window Title Bar with Large Close Button -->
+    <header class="sticky top-0 z-30 bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm min-w-0">
+        <span class="px-sm py-xs rounded-sm border-2 border-ink bg-secondary text-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Toolbox</span>
+        <h1 class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Stack</h1>
+      </div>
+
+      <button type="button" aria-label="Close Stack window" class="os-tap w-11 h-11 shrink-0 rounded-md border-2 border-ink bg-surface-container-lowest text-ink os-shadow-sm flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Window Sub-header -->
+    <div class="bg-surface-container-low border-b-2 border-ink px-lg py-md flex items-center justify-between gap-md">
+      <h2 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Technologies &amp; Platforms</h2>
+      <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">6 shelves</span>
+    </div>
+
+    <!-- Single-Column Stack Shelves -->
+    <main class="flex-1 p-lg flex flex-col gap-lg w-full max-w-md mx-auto">
+
+      <!-- Shelf 1: Languages -->
+      <article class="bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between border-b-2 border-ink pb-sm">
+          <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Languages</h3>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">01</span>
+        </header>
+        <div class="flex flex-wrap gap-sm">
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Python</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">JavaScript</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">C++</span>
+        </div>
+      </article>
+
+      <!-- Shelf 2: Frameworks -->
+      <article class="bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between border-b-2 border-ink pb-sm">
+          <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Frameworks</h3>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">02</span>
+        </header>
+        <div class="flex flex-wrap gap-sm">
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">React</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">React Native</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Next.js</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">FastAPI</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Tailwind CSS</span>
+        </div>
+      </article>
+
+      <!-- Shelf 3: AI -->
+      <article class="bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between border-b-2 border-ink pb-sm">
+          <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">AI</h3>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">03</span>
+        </header>
+        <div class="flex flex-wrap gap-sm">
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Sarvam</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Groq</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">speech to text</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">text to speech</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">structured JSON output</span>
+        </div>
+      </article>
+
+      <!-- Shelf 4: Data -->
+      <article class="bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between border-b-2 border-ink pb-sm">
+          <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Data</h3>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">04</span>
+        </header>
+        <div class="flex flex-wrap gap-sm">
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">PostgreSQL</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">MySQL</span>
+        </div>
+      </article>
+
+      <!-- Shelf 5: Cloud -->
+      <article class="bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between border-b-2 border-ink pb-sm">
+          <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Cloud</h3>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">05</span>
+        </header>
+        <div class="flex flex-wrap gap-sm">
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-secondary text-on-secondary font-label text-label-md" data-design-text-token="label-md">Azure</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">AWS</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Vercel</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Netlify</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Render</span>
+        </div>
+      </article>
+
+      <!-- Shelf 6: Tools -->
+      <article class="bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between border-b-2 border-ink pb-sm">
+          <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Tools</h3>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">06</span>
+        </header>
+        <div class="flex flex-wrap gap-sm">
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Git</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">GitHub</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Postman</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Docker</span>
+          <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest font-label text-label-md text-ink" data-design-text-token="label-md">Linux</span>
+        </div>
+      </article>
+
+    </main>
+
+  </div>
+
+
+
+</body></html>

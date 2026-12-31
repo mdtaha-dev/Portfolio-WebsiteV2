@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taha.dev — Contact</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F6F3EA',
+        'ink': '#171A17',
+        'forest-green': '#1F6F50',
+        'tangerine': '#FF8A3D',
+        'on-tangerine': '#171A17',
+        'terminal-bg': '#171A17',
+        'terminal-fg': '#F6F3EA',
+        'terminal-success': '#6EBA96',
+        'primary': '#1F6F50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A5F3CC',
+        'on-primary-container': '#002114',
+        'secondary': '#FF8A3D',
+        'on-secondary': '#171A17',
+        'surface': '#F6F3EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EEE5',
+        'surface-container': '#EBE8DF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#171A17',
+        'on-surface-variant': '#3F4943',
+        'outline': '#171A17',
+        'outline-variant': '#C9C6BE',
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'window-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'window-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'window-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .paper-grid {
+      background-color: #F6F3EA;
+      background-image:
+        linear-gradient(to right, rgba(23, 26, 23, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 26, 23, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .os-window-shadow { box-shadow: 6px 6px 0 #171A17; }
+    .os-card-shadow { box-shadow: 4px 4px 0 #171A17; }
+    .os-btn-shadow { box-shadow: 3px 3px 0 #171A17; }
+    .os-btn-shadow:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #171A17; }
+    .os-btn-shadow:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 #171A17; }
+    .os-shadow-sm { box-shadow: 2px 2px 0 #171A17; }
+
+    @keyframes osWindowScale {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes osFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .os-window-scale {
+      transform-origin: center center;
+      animation: osWindowScale 260ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+    }
+    .os-fade-up {
+      animation: osFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) 1 both;
+    }
+    .contact-field {
+      transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .contact-field:focus {
+      background-color: #FFFFFF;
+      box-shadow: 3px 3px 0 #1F6F50;
+    }
+    .is-spinning {
+      animation: spinIcon 650ms linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .os-window-scale,
+      .os-fade-up,
+      .is-spinning {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .os-btn-shadow,
+      .contact-field {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grid text-ink font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Top OS Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-sm bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">terminal</span>
+        </span>
+        <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">taha.dev</span>
+      </div>
+
+      <div class="hidden sm:flex items-center">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Open to full stack and mobile roles</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-md text-on-surface-variant tabular-nums" id="ist-clock" data-design-text-token="label-md">IST 20:36:00 · Thu 31 Dec</span>
+      </div>
+    </header>
+
+    <!-- Desktop Canvas Area -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[120px_1fr_120px] gap-xl px-lg py-xl items-start max-w-screen-2xl w-full mx-auto">
+
+      <!-- Left Desktop Icons Rail -->
+      <nav aria-label="Projects and experience" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <button type="button" data-window-trigger="makermemo" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">MakerMemo</span>
+        </button>
+
+        <button type="button" data-window-trigger="vibekit" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">VibeKit</span>
+        </button>
+
+        <button type="button" data-window-trigger="securescope" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">SecureScope</span>
+        </button>
+
+        <button type="button" data-window-trigger="experience" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Experience</span>
+        </button>
+      </nav>
+
+      <!-- Center Workspace: "new message" Window -->
+      <div class="w-full max-w-4xl mx-auto">
+        <section aria-labelledby="window-title-contact" class="os-window-scale w-full bg-surface-container-lowest border-2 border-ink rounded-md os-window-shadow overflow-hidden">
+          <!-- Window Title Bar -->
+          <div class="bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-3 h-3 rounded-full bg-secondary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-primary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-surface-container-lowest border-2 border-ink inline-block" aria-hidden="true"></span>
+            </div>
+            <h1 id="window-title-contact" class="font-label text-label-md text-ink" data-design-text-token="label-md">new message</h1>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Contact</span>
+          </div>
+
+          <!-- Window Body -->
+          <div class="p-xl lg:p-2xl grid grid-cols-1 lg:grid-cols-[1.35fr_0.95fr] gap-xl items-start">
+
+            <!-- Left Column: Message Form -->
+            <div class="flex flex-col gap-lg">
+              <header style="--d: 140ms;" class="os-fade-up flex flex-col gap-xs">
+                <h2 class="font-headline text-headline-lg text-ink text-balance" data-design-text-token="headline-lg">Say hello</h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Have a role, product idea, or collaboration in mind? Drop a note and I will reply by email.
+                </p>
+              </header>
+
+              <!-- Success State Banner -->
+              <div id="form-success" role="status" aria-live="polite" hidden class="bg-primary-container text-on-primary-container border-2 border-ink rounded-md p-md flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-xs">
+                  <p class="font-label text-label-md" data-design-text-token="label-md">Message sent to taha.dev</p>
+                  <p class="font-body text-body-sm" data-design-text-token="body-sm">Thanks for reaching out. I typically reply within 24 hours IST.</p>
+                </div>
+              </div>
+
+              <!-- Error State Banner -->
+              <div id="form-error" role="alert" aria-live="assertive" hidden class="bg-secondary text-on-secondary border-2 border-ink rounded-md p-md flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+                <div class="flex flex-col gap-xs">
+                  <p class="font-label text-label-md" data-design-text-token="label-md">Please check the fields below</p>
+                  <p id="form-error-detail" class="font-body text-body-sm" data-design-text-token="body-sm">Enter your name, a valid email address, and what you are building.</p>
+                </div>
+              </div>
+
+              <form id="contact-form" novalidate class="flex flex-col gap-md">
+                <div style="--d: 200ms;" class="os-fade-up flex flex-col gap-xs">
+                  <label for="contact-name" class="font-label text-label-md text-ink" data-design-text-token="label-md">Name</label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="Your name" class="contact-field w-full px-md py-sm bg-paper text-ink border-2 border-ink rounded-md font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-ink">
+                </div>
+
+                <div style="--d: 250ms;" class="os-fade-up flex flex-col gap-xs">
+                  <label for="contact-email" class="font-label text-label-md text-ink" data-design-text-token="label-md">Email</label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" class="contact-field w-full px-md py-sm bg-paper text-ink border-2 border-ink rounded-md font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-ink">
+                </div>
+
+                <div style="--d: 300ms;" class="os-fade-up flex flex-col gap-xs">
+                  <label for="contact-message" class="font-label text-label-md text-ink" data-design-text-token="label-md">What are you building?</label>
+                  <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me about your product, role, or timeline..." class="contact-field w-full px-md py-sm bg-paper text-ink border-2 border-ink rounded-md font-body text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-ink resize-y"></textarea>
+                </div>
+
+                <div style="--d: 350ms;" class="os-fade-up flex flex-wrap items-center justify-between gap-md pt-xs">
+                  <button id="contact-submit" type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-xl py-md bg-primary text-on-primary border-2 border-ink rounded-md os-btn-shadow font-label text-label-lg transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                    <span id="contact-submit-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                    <span id="contact-submit-label" data-design-text-token="label-lg">Send message</span>
+                  </button>
+
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Direct email · no spam</span>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Column: Side Card -->
+            <aside aria-label="Direct contact details" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="--d: 260ms;" class="os-fade-up bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-xl flex flex-col gap-lg">
+              <header class="flex items-center justify-between gap-sm border-b-2 border-ink pb-sm">
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Direct channels</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">alternate_email</span>
+              </header>
+
+              <div class="flex flex-col gap-md">
+                <a href="mailto:mohammedtaha.hashmi@gmail.com" class="flex items-start gap-sm p-sm rounded-md border-2 border-ink bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">mail</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</span>
+                    <span class="font-label text-label-md text-ink break-all" data-design-text-token="label-md">mohammedtaha.hashmi@gmail.com</span>
+                  </div>
+                </a>
+
+                <a href="https://linkedin.com/in/mohammedtahaa" target="_blank" rel="noopener noreferrer" class="flex items-start gap-sm p-sm rounded-md border-2 border-ink bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">work</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">LinkedIn</span>
+                    <span class="font-label text-label-md text-ink break-all" data-design-text-token="label-md">linkedin.com/in/mohammedtahaa</span>
+                  </div>
+                </a>
+
+                <a href="https://github.com/mdtaha-dev" target="_blank" rel="noopener noreferrer" class="flex items-start gap-sm p-sm rounded-md border-2 border-ink bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">code</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GitHub</span>
+                    <span class="font-label text-label-md text-ink break-all" data-design-text-token="label-md">github.com/mdtaha-dev</span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Local Time in IST -->
+              <div class="bg-secondary text-on-secondary border-2 border-ink rounded-md p-md flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-secondary" data-design-text-token="label-sm">Local time (India)</span>
+                  <span id="card-ist-clock" class="font-label text-label-lg text-on-secondary tabular-nums" data-design-text-token="label-lg">IST 20:36 · Thu 31 Dec</span>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-on-secondary" aria-hidden="true">schedule</span>
+              </div>
+            </aside>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Desktop Icons Rail -->
+      <nav aria-label="Profile and contact" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <button type="button" data-window-trigger="about" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">About</span>
+        </button>
+
+        <button type="button" data-window-trigger="stack" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Stack</span>
+        </button>
+
+        <button type="button" data-window-trigger="resume" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Resume</span>
+        </button>
+
+        <!-- Active: Contact -->
+        <button type="button" aria-current="page" data-window-trigger="contact" data-component-id="card-interactive-active" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-secondary border-2 border-ink os-shadow-sm flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Contact</span>
+        </button>
+      </nav>
+
+    </main>
+
+    <!-- Bottom OS Taskbar -->
+    <footer class="sticky bottom-0 z-30 bg-surface-container-lowest border-t-2 border-ink px-lg py-sm">
+      <div class="max-w-screen-2xl mx-auto flex items-center justify-between gap-md">
+        <nav aria-label="Taskbar" class="flex items-center gap-sm flex-wrap">
+          <button type="button" aria-label="Home" class="inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md os-shadow-sm hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Home</span>
+          </button>
+
+          <button type="button" aria-label="Terminal" class="inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-md">Terminal</span>
+          </button>
+
+          <span class="w-0.5 h-6 bg-outline-variant mx-xs hidden sm:inline-block" aria-hidden="true"></span>
+
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md">welcome.md</span>
+          </button>
+
+          <!-- Active: Contact -->
+          <button type="button" aria-current="page" class="inline-flex items-center gap-xs px-md py-xs bg-primary text-on-primary border-2 border-ink rounded-md os-shadow-sm font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-secondary inline-block" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-md">new message</span>
+          </button>
+
+          <button type="button" class="hidden xl:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md">All Windows (9)</span>
+          </button>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">tahaOS v1.0</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById('ist-clock');
+      const cardClockEl = document.getElementById('card-ist-clock');
+
+      function updateIST() {
+        try {
+          const now = new Date();
+          const timeFull = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(now);
+          const timeShort = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(now);
+          const dateStr = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short'
+          }).format(now);
+
+          if (clockEl) {
+            clockEl.textContent = `IST ${timeFull} · ${dateStr}`;
+          }
+          if (cardClockEl) {
+            cardClockEl.textContent = `IST ${timeShort} · ${dateStr}`;
+          }
+        } catch (e) {}
+      }
+
+      updateIST();
+      setInterval(updateIST, 1000);
+
+      const form = document.getElementById('contact-form');
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const msgInput = document.getElementById('contact-message');
+      const successBanner = document.getElementById('form-success');
+      const errorBanner = document.getElementById('form-error');
+      const errorDetail = document.getElementById('form-error-detail');
+
+      const submitBtn = document.getElementById('contact-submit');
+      const submitIcon = document.getElementById('contact-submit-icon');
+      const submitLabel = document.getElementById('contact-submit-label');
+      let submitTimer = null;
+      let resetTimer = null;
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (nameInput?.value || '').trim();
+          const email = (emailInput?.value || '').trim();
+          const message = (msgInput?.value || '').trim();
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+          if (!name || !emailValid || !message) {
+            if (successBanner) successBanner.hidden = true;
+            if (errorBanner) errorBanner.hidden = false;
+            if (errorDetail) {
+              if (!name) {
+                errorDetail.textContent = 'Please enter your name.';
+              } else if (!emailValid) {
+                errorDetail.textContent = 'Please enter a valid email address.';
+              } else {
+                errorDetail.textContent = 'Please tell me what you are building.';
+              }
+            }
+            return;
+          }
+
+          if (errorBanner) errorBanner.hidden = true;
+          clearTimeout(submitTimer);
+          clearTimeout(resetTimer);
+
+          const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (submitBtn && submitIcon && submitLabel) {
+            submitBtn.disabled = true;
+            submitIcon.textContent = 'sync';
+            if (!reducedMotion) submitIcon.classList.add('animate-spin');
+            submitLabel.textContent = 'Sending...';
+          }
+
+          submitTimer = setTimeout(() => {
+            if (successBanner) successBanner.hidden = false;
+            form.reset();
+            if (submitBtn && submitIcon && submitLabel) {
+              submitIcon.classList.remove('animate-spin');
+              submitIcon.textContent = 'check_circle';
+              submitLabel.textContent = 'Sent';
+              submitBtn.classList.remove('bg-primary', 'text-on-primary');
+              submitBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+            }
+
+            resetTimer = setTimeout(() => {
+              if (submitBtn && submitIcon && submitLabel) {
+                submitBtn.disabled = false;
+                submitIcon.textContent = 'send';
+                submitLabel.textContent = 'Send message';
+                submitBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                submitBtn.classList.add('bg-primary', 'text-on-primary');
+              }
+            }, 2200);
+          }, reducedMotion ? 0 : 450);
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

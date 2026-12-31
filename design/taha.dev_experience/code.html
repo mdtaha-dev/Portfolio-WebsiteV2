@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taha.dev — Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F6F3EA',
+        'ink': '#171A17',
+        'forest-green': '#1F6F50',
+        'tangerine': '#FF8A3D',
+        'on-tangerine': '#171A17',
+        'terminal-bg': '#171A17',
+        'terminal-fg': '#F6F3EA',
+        'terminal-success': '#6EBA96',
+        'primary': '#1F6F50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A5F3CC',
+        'on-primary-container': '#002114',
+        'secondary': '#FF8A3D',
+        'on-secondary': '#171A17',
+        'surface': '#F6F3EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EEE5',
+        'surface-container': '#EBE8DF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#171A17',
+        'on-surface-variant': '#3F4943',
+        'outline': '#171A17',
+        'outline-variant': '#C9C6BE',
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'window-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'window-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'window-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .paper-grid {
+      background-color: #F6F3EA;
+      background-image:
+        linear-gradient(to right, rgba(23, 26, 23, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 26, 23, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .os-window-shadow { box-shadow: 6px 6px 0 #171A17; }
+    .os-card-shadow { box-shadow: 4px 4px 0 #171A17; }
+    .os-btn-shadow { box-shadow: 3px 3px 0 #171A17; }
+    .os-btn-shadow:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #171A17; }
+    .os-btn-shadow:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 #171A17; }
+    .os-shadow-sm { box-shadow: 2px 2px 0 #171A17; }
+
+    @keyframes osWindowScale {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes osFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes osNodePop {
+      0% { opacity: 0; transform: scale(0.5); }
+      70% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes osLineDraw {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    .os-window-scale {
+      transform-origin: center center;
+      animation: osWindowScale 260ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+    }
+    .os-fade-up {
+      animation: osFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) 1 both;
+    }
+    .os-node-pop {
+      animation: osNodePop 200ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) 1 both;
+    }
+    .os-line-draw {
+      transform-origin: top center;
+      animation: osLineDraw 240ms ease-out var(--d, 0ms) 1 both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .os-window-scale,
+      .os-fade-up,
+      .os-node-pop,
+      .os-line-draw {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .os-btn-shadow {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grid text-ink font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Top OS Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+      <!-- Left: Brand -->
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-sm bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">terminal</span>
+        </span>
+        <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">taha.dev</span>
+      </div>
+
+      <!-- Center: Availability Status Pill -->
+      <div class="hidden sm:flex items-center">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Open to full stack and mobile roles</span>
+        </span>
+      </div>
+
+      <!-- Right: Live IST Clock -->
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-md text-on-surface-variant tabular-nums" id="ist-clock" data-design-text-token="label-md">IST 20:27:11 · Thu 31 Dec</span>
+      </div>
+    </header>
+
+    <!-- Desktop Canvas Area -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[120px_1fr_120px] gap-xl px-lg py-xl items-start max-w-screen-2xl w-full mx-auto">
+
+      <!-- Left Desktop Icons Rail: Projects & Experience -->
+      <nav aria-label="Projects and experience" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <button type="button" data-window-trigger="makermemo" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">MakerMemo</span>
+        </button>
+
+        <button type="button" data-window-trigger="vibekit" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">VibeKit</span>
+        </button>
+
+        <button type="button" data-window-trigger="securescope" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">SecureScope</span>
+        </button>
+
+        <!-- Active: Experience -->
+        <button type="button" aria-current="page" data-window-trigger="experience" data-component-id="card-interactive-active" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Experience</span>
+        </button>
+      </nav>
+
+      <!-- Center Workspace: Open Experience Timeline Window -->
+      <div class="flex flex-col items-center justify-center w-full max-w-4xl mx-auto">
+
+        <section aria-labelledby="window-title-experience" class="os-window-scale w-full bg-surface-container-lowest border-2 border-ink rounded-md os-window-shadow overflow-hidden">
+          <!-- Window Title Bar -->
+          <div class="bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-3 h-3 rounded-full bg-secondary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-primary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-surface-container-lowest border-2 border-ink inline-block" aria-hidden="true"></span>
+            </div>
+            <h2 id="window-title-experience" class="font-label text-label-md text-ink" data-design-text-token="label-md">Experience</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">~/taha/experience.log</span>
+          </div>
+
+          <!-- Window Sub-header -->
+          <div style="--d: 120ms;" class="os-fade-up bg-surface-container-low border-b-2 border-ink px-xl py-md flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="px-sm py-xs rounded-sm border-2 border-ink bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Timeline</span>
+              <h1 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Work &amp; Open Source</h1>
+            </div>
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">2023 — 2026</span>
+          </div>
+
+          <!-- Vertical Timeline Body -->
+          <div class="p-xl lg:p-2xl flex flex-col gap-xl">
+
+            <!-- Role 1: JIME Developers -->
+            <div class="grid grid-cols-[28px_1fr] gap-lg items-stretch">
+              <!-- Timeline Track -->
+              <div class="flex flex-col items-center">
+                <span style="--d: 160ms;" class="os-node-pop w-5 h-5 rounded-full bg-primary border-2 border-ink shrink-0" aria-hidden="true"></span>
+                <span style="--d: 260ms;" class="os-line-draw w-0.5 flex-1 bg-ink my-xs" aria-hidden="true"></span>
+              </div>
+
+              <!-- Role Card -->
+              <article style="--d: 200ms;" class="os-fade-up bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+                <header class="flex flex-wrap items-start justify-between gap-sm border-b-2 border-ink pb-sm">
+                  <div class="flex flex-col gap-xs">
+                    <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Founding Developer</h3>
+                    <p class="font-label text-label-md text-primary" data-design-text-token="label-md">JIME Developers · Remote</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-md border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    Mar 2026 — Sep 2026
+                  </span>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+                  <div class="h-full bg-surface-container-lowest border-2 border-ink rounded-sm p-md flex flex-col gap-xs">
+                    <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Eegai Jobs</span>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Job discovery screens in React Native with Expo, Google Maps, and Laravel.
+                    </p>
+                  </div>
+                  <div class="h-full bg-surface-container-lowest border-2 border-ink rounded-sm p-md flex flex-col gap-xs">
+                    <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Tamizha Jobs</span>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Bilingual English and Tamil interfaces and API integration.
+                    </p>
+                  </div>
+                  <div class="h-full bg-surface-container-lowest border-2 border-ink rounded-sm p-md flex flex-col gap-xs">
+                    <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Loan Bazaar</span>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Onboarding flow with OTP verification and token authentication.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Role 2: GirlScript Summer of Code -->
+            <div class="grid grid-cols-[28px_1fr] gap-lg items-stretch">
+              <!-- Timeline Track -->
+              <div class="flex flex-col items-center">
+                <span style="--d: 480ms;" class="os-node-pop w-5 h-5 rounded-full bg-secondary border-2 border-ink shrink-0" aria-hidden="true"></span>
+                <span style="--d: 580ms;" class="os-line-draw w-0.5 flex-1 bg-ink my-xs" aria-hidden="true"></span>
+              </div>
+
+              <!-- Role Card -->
+              <article style="--d: 520ms;" class="os-fade-up bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-md">
+                <header class="flex flex-wrap items-start justify-between gap-sm border-b-2 border-ink pb-sm">
+                  <div class="flex flex-col gap-xs">
+                    <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Open Source Contributor</h3>
+                    <p class="font-label text-label-md text-ink" data-design-text-token="label-md">GirlScript Summer of Code</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-md border-2 border-ink bg-surface-container-lowest text-ink font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    May 2026 — Jul 2026
+                  </span>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md items-stretch">
+                  <div class="h-full bg-surface-container-lowest border-2 border-ink rounded-sm p-md flex flex-col gap-xs">
+                    <span class="font-title text-title-md text-ink" data-design-text-token="title-md">CommitPulse</span>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Authored three test suites and resolved three issues.
+                    </p>
+                  </div>
+                  <div class="h-full bg-surface-container-lowest border-2 border-ink rounded-sm p-md flex flex-col gap-xs">
+                    <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Eventra</span>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Built responsive About page sections.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Role 3: Centre for Entrepreneurship Development, Patna -->
+            <div class="grid grid-cols-[28px_1fr] gap-lg items-stretch">
+              <!-- Timeline Track (final node) -->
+              <div class="flex flex-col items-center">
+                <span style="--d: 800ms;" class="os-node-pop w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-ink shrink-0" aria-hidden="true"></span>
+              </div>
+
+              <!-- Role Card -->
+              <article style="--d: 840ms;" class="os-fade-up bg-surface-container-low border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-sm">
+                <header class="flex flex-wrap items-start justify-between gap-sm border-b-2 border-ink pb-sm">
+                  <div class="flex flex-col gap-xs">
+                    <h3 class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">Programmer Analyst Trainee</h3>
+                    <p class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Centre for Entrepreneurship Development · Patna</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-md border-2 border-ink bg-surface-container-lowest text-ink font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    Dec 2023 — Apr 2024
+                  </span>
+                </header>
+
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Deployed six WordPress client websites and set up a Koha library management system.
+                </p>
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Desktop Icons Rail: Profile & Contact -->
+      <nav aria-label="Profile and contact" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <button type="button" data-window-trigger="about" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">About</span>
+        </button>
+
+        <button type="button" data-window-trigger="stack" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Stack</span>
+        </button>
+
+        <button type="button" data-window-trigger="resume" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Resume</span>
+        </button>
+
+        <button type="button" data-window-trigger="contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-secondary border-2 border-ink os-shadow-sm flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Contact</span>
+        </button>
+      </nav>
+
+    </main>
+
+    <!-- Bottom OS Taskbar -->
+    <footer class="sticky bottom-0 z-30 bg-surface-container-lowest border-t-2 border-ink px-lg py-sm">
+      <div class="max-w-screen-2xl mx-auto flex items-center justify-between gap-md">
+
+        <!-- Taskbar Core: Home + Terminal + All Windows -->
+        <nav aria-label="Taskbar" class="flex items-center gap-sm flex-wrap">
+          <button type="button" aria-label="Home" class="inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md os-shadow-sm hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Home</span>
+          </button>
+
+          <button type="button" aria-label="Terminal" class="inline-flex items-center gap-xs px-md py-xs bg-terminal-bg text-terminal-fg border-2 border-ink rounded-md os-shadow-sm font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-md">Terminal</span>
+          </button>
+
+          <span class="w-0.5 h-6 bg-outline-variant mx-xs hidden sm:inline-block" aria-hidden="true"></span>
+
+          <!-- All Windows -->
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md">welcome.md</span>
+          </button>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md">MakerMemo</span>
+          </button>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md">VibeKit</span>
+          </button>
+
+          <button type="button" aria-current="page" class="inline-flex items-center gap-xs px-md py-xs bg-primary-container text-on-primary-container border-2 border-ink rounded-md font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">Experience</span>
+          </button>
+
+          <button type="button" class="hidden xl:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md">All Windows (8)</span>
+          </button>
+        </nav>
+
+        <!-- Right: OS Version -->
+        <div class="hidden sm:flex items-center gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">tahaOS v1.0</span>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById('ist-clock');
+      if (!clockEl) return;
+
+      function updateIST() {
+        try {
+          const now = new Date();
+          const timeStr = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(now);
+          const dateStr = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short'
+          }).format(now);
+          clockEl.textContent = `IST ${timeStr} · ${dateStr}`;
+        } catch (e) {}
+      }
+
+      updateIST();
+      setInterval(updateIST, 1000);
+    })();
+  </script>
+
+
+
+</body></html>

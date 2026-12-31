@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taha.dev — Terminal (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F6F3EA',
+        'ink': '#171A17',
+        'forest-green': '#1F6F50',
+        'tangerine': '#FF8A3D',
+        'on-tangerine': '#171A17',
+        'terminal-bg': '#171A17',
+        'terminal-fg': '#F6F3EA',
+        'terminal-success': '#6EBA96',
+        'primary': '#1F6F50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A5F3CC',
+        'on-primary-container': '#002114',
+        'secondary': '#FF8A3D',
+        'on-secondary': '#171A17',
+        'surface': '#F6F3EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EEE5',
+        'surface-container': '#EBE8DF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#171A17',
+        'on-surface-variant': '#3F4943',
+        'outline': '#171A17',
+        'outline-variant': '#C9C6BE',
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'window-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'window-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'window-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .os-btn-shadow {
+      box-shadow: 3px 3px 0 #171A17;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .os-btn-shadow:active:not(:disabled) {
+      transform: translate(2px, 2px) scale(0.97);
+      box-shadow: 1px 1px 0 #171A17;
+    }
+    .os-shadow-sm { box-shadow: 2px 2px 0 #171A17; }
+    .os-tap {
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .os-tap:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    @keyframes osSheetSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .os-sheet-slide-up {
+      animation: osSheetSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .os-sheet-slide-up {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .os-btn-shadow,
+      .os-tap {
+        transition: none !important;
+      }
+      .os-btn-shadow:active:not(:disabled),
+      .os-tap:active:not(:disabled) {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-terminal-bg text-terminal-fg font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="os-sheet-slide-up min-h-[884px] flex flex-col bg-terminal-bg text-terminal-fg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Screen Window Title Bar with Large Close Button -->
+    <header class="sticky top-0 z-30 bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md text-ink">
+      <div class="flex items-center gap-sm min-w-0">
+        <span class="w-7 h-7 rounded-sm bg-terminal-bg text-terminal-success border-2 border-ink flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+        </span>
+        <h1 class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Terminal — zsh</h1>
+      </div>
+
+      <button type="button" aria-label="Close Terminal window" class="os-tap w-11 h-11 shrink-0 rounded-md border-2 border-ink bg-surface-container-lowest text-ink os-shadow-sm flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Single-Column Terminal Body -->
+    <main class="flex-1 p-lg flex flex-col justify-between gap-xl w-full max-w-md mx-auto">
+
+      <div id="terminal-output" class="font-label text-label-md flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="text-terminal-success" data-design-text-token="label-md">taha@taha.dev:~$</span>
+          <span class="text-terminal-fg" data-design-text-token="label-md">whoami</span>
+        </div>
+
+        <!-- whoami output -->
+        <div class="border-l-2 border-terminal-success pl-md flex flex-col gap-xs">
+          <p class="text-secondary font-label text-label-lg" data-design-text-token="label-lg">Mohammed Taha</p>
+          <p class="text-terminal-fg" data-design-text-token="label-md">role: Full Stack &amp; Mobile Developer (React, React Native, FastAPI)</p>
+          <p class="text-terminal-fg" data-design-text-token="label-md">location: Patna, India</p>
+          <p class="text-terminal-fg" data-design-text-token="label-md">prev: Founding Developer @ JIME Developers</p>
+          <p class="text-terminal-fg" data-design-text-token="label-md">projects: MakerMemo, VibeKit Studio, SecureScope</p>
+          <p class="text-terminal-fg" data-design-text-token="label-md">cert: Microsoft Certified: Azure Fundamentals (AZ-900)</p>
+          <p class="text-terminal-success" data-design-text-token="label-md">status: Open to full stack and mobile roles</p>
+        </div>
+
+        <div id="terminal-history" class="flex flex-col gap-sm"></div>
+
+        <!-- Command Input Row (44px+ tap target) -->
+        <form id="terminal-form" class="flex items-center gap-sm pt-sm border-t border-outline-variant min-h-11">
+          <label for="terminal-input" class="text-terminal-success shrink-0" data-design-text-token="label-md">~$</label>
+          <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." class="w-full min-h-11 bg-terminal-bg text-terminal-fg border-0 p-0 focus:ring-0 font-label text-label-md placeholder:text-outline-variant">
+        </form>
+      </div>
+
+      <!-- Clickable Command Chips (44px+ tap targets) -->
+      <section aria-label="Quick terminal commands" class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+        <span class="font-label text-label-sm text-outline-variant uppercase" data-design-text-token="label-sm">Quick commands</span>
+        <div class="flex flex-wrap gap-sm" role="group">
+          <button type="button" data-cmd="help" class="cmd-chip min-h-11 px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest os-btn-shadow font-label text-label-md text-ink">
+            <span data-design-text-token="label-md">help</span>
+          </button>
+          <button type="button" data-cmd="ls" class="cmd-chip min-h-11 px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest os-btn-shadow font-label text-label-md text-ink">
+            <span data-design-text-token="label-md">ls</span>
+          </button>
+          <button type="button" data-cmd="whoami" class="cmd-chip min-h-11 px-md py-xs rounded-md border-2 border-ink bg-primary-container text-on-primary-container os-btn-shadow font-label text-label-md">
+            <span data-design-text-token="label-md">whoami</span>
+          </button>
+          <button type="button" data-cmd="open makermemo" class="cmd-chip min-h-11 px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest os-btn-shadow font-label text-label-md text-ink">
+            <span data-design-text-token="label-md">open makermemo</span>
+          </button>
+          <button type="button" data-cmd="open experience" class="cmd-chip min-h-11 px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest os-btn-shadow font-label text-label-md text-ink">
+            <span data-design-text-token="label-md">open experience</span>
+          </button>
+          <button type="button" data-cmd="open contact" class="cmd-chip min-h-11 px-md py-xs rounded-md border-2 border-ink bg-secondary text-on-secondary os-btn-shadow font-label text-label-md">
+            <span data-design-text-token="label-md">open contact</span>
+          </button>
+          <button type="button" data-cmd="clear" class="cmd-chip min-h-11 px-md py-xs rounded-md border-2 border-ink bg-surface-container-low os-btn-shadow font-label text-label-md text-ink">
+            <span data-design-text-token="label-md">clear</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const historyEl = document.getElementById('terminal-history');
+      const formEl = document.getElementById('terminal-form');
+      const inputEl = document.getElementById('terminal-input');
+
+      const responses = {
+        help: 'Available commands: help, ls, whoami, open makermemo, open experience, open contact, clear',
+        ls: 'welcome.md  MakerMemo/  VibeKit/  SecureScope/  Experience.log  About.md  Stack.json  resume.pdf',
+        whoami: 'Mohammed Taha — Full Stack & Mobile Developer, Patna, India.',
+        'open makermemo': 'Opening MakerMemo project window...',
+        'open experience': 'Opening Experience timeline window...',
+        'open contact': 'Opening Contact window...'
+      };
+
+      function runCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd || !historyEl) return;
+        if (cmd === 'clear') {
+          historyEl.innerHTML = '';
+          return;
+        }
+        const entry = document.createElement('div');
+        entry.className = 'flex flex-col gap-xs';
+        const line = document.createElement('p');
+        line.innerHTML = `<span class="text-terminal-success">taha@taha.dev:~$</span> <span>${cmd.replace(/</g, '&lt;')}</span>`;
+        const out = document.createElement('p');
+        out.className = responses[cmd] ? 'text-terminal-fg' : 'text-secondary';
+        out.textContent = responses[cmd] || `zsh: command not found: ${cmd}. Try "help".`;
+        entry.appendChild(line);
+        entry.appendChild(out);
+        historyEl.appendChild(entry);
+      }
+
+      document.querySelectorAll('.cmd-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cmd = chip.getAttribute('data-cmd') || '';
+          runCommand(cmd);
+        });
+      });
+
+      if (formEl && inputEl) {
+        formEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          runCommand(inputEl.value);
+          inputEl.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

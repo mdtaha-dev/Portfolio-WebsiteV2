@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taha.dev — Personal OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F6F3EA',
+        'ink': '#171A17',
+        'forest-green': '#1F6F50',
+        'tangerine': '#FF8A3D',
+        'on-tangerine': '#171A17',
+        'terminal-bg': '#171A17',
+        'terminal-fg': '#F6F3EA',
+        'terminal-success': '#6EBA96',
+        'primary': '#1F6F50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A5F3CC',
+        'on-primary-container': '#002114',
+        'secondary': '#FF8A3D',
+        'on-secondary': '#171A17',
+        'surface': '#F6F3EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EEE5',
+        'surface-container': '#EBE8DF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#171A17',
+        'on-surface-variant': '#3F4943',
+        'outline': '#171A17',
+        'outline-variant': '#C9C6BE',
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'window-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'window-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'window-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .paper-grid {
+      background-color: #F6F3EA;
+      background-image:
+        linear-gradient(to right, rgba(23, 26, 23, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 26, 23, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .os-window-shadow { box-shadow: 6px 6px 0 #171A17; }
+    .os-card-shadow { box-shadow: 4px 4px 0 #171A17; }
+    .os-btn-shadow {
+      box-shadow: 3px 3px 0 #171A17;
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    }
+    .os-btn-shadow:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #171A17; }
+    .os-btn-shadow:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 #171A17; }
+    .os-shadow-sm { box-shadow: 2px 2px 0 #171A17; }
+
+    .os-desktop-icon {
+      transition: transform 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+      animation: osIconSlideIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .os-desktop-icon:hover { transform: translateY(-3px); }
+
+    .os-window-enter {
+      animation: osWindowScaleIn 260ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .os-sticky-enter {
+      animation: osStickyDropIn 260ms cubic-bezier(0.2, 0, 0, 1) 140ms both;
+    }
+
+    .ship-them-highlight {
+      position: relative;
+      overflow: hidden;
+    }
+    .ship-them-highlight::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: #FF8A3D;
+      transform-origin: left center;
+      animation: osHighlightSweep 280ms cubic-bezier(0.2, 0, 0, 1) 120ms both;
+    }
+
+    .os-term-line {
+      animation: osTermLineIn 180ms ease-out both;
+    }
+
+    @keyframes osIconSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes osWindowScaleIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes osHighlightSweep {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes osStickyDropIn {
+      from { opacity: 0; transform: translateY(-12px) rotate(-2.5deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes osTermLineIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .os-desktop-icon,
+      .os-window-enter,
+      .os-sticky-enter,
+      .ship-them-highlight::before,
+      .os-term-line {
+        animation: none !important;
+      }
+      .os-btn-shadow,
+      .os-desktop-icon {
+        transition: none !important;
+      }
+      .os-desktop-icon:hover,
+      .os-btn-shadow:hover:not(:disabled),
+      .os-btn-shadow:active:not(:disabled) {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grid text-ink font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Top OS Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+      <!-- Left: Brand -->
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-sm bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">terminal</span>
+        </span>
+        <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">taha.dev</span>
+      </div>
+
+      <!-- Center: Availability Status Pill -->
+      <div class="hidden sm:flex items-center">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Open to full stack and mobile roles</span>
+        </span>
+      </div>
+
+      <!-- Right: Live IST Clock -->
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-md text-on-surface-variant tabular-nums" id="ist-clock" data-design-text-token="label-md">IST 20:20:00 · Thu 31 Dec</span>
+      </div>
+    </header>
+
+    <!-- Desktop Canvas Area -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[120px_1fr_120px] gap-xl px-lg py-xl items-start max-w-screen-2xl w-full mx-auto">
+
+      <!-- Left Desktop Icons Rail: Projects & Experience -->
+      <nav aria-label="Projects and experience" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <!-- COMPONENT: card-interactive -->
+        <button type="button" data-window-trigger="makermemo" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 40ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">MakerMemo</span>
+        </button>
+
+        <button type="button" data-window-trigger="vibekit" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 90ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">VibeKit</span>
+        </button>
+
+        <button type="button" data-window-trigger="securescope" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 140ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">SecureScope</span>
+        </button>
+
+        <button type="button" data-window-trigger="experience" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 190ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Experience</span>
+        </button>
+      </nav>
+
+      <!-- Center Workspace: Main welcome.md Window + Surrounding Widgets -->
+      <div class="flex flex-col items-center gap-xl w-full max-w-4xl mx-auto">
+
+        <!-- Open Window: welcome.md -->
+        <section aria-labelledby="window-title-welcome" class="os-window-enter w-full max-w-3xl bg-surface-container-lowest border-2 border-ink rounded-md os-window-shadow overflow-hidden">
+          <!-- Window Title Bar -->
+          <div class="bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-3 h-3 rounded-full bg-secondary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-primary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-surface-container-lowest border-2 border-ink inline-block" aria-hidden="true"></span>
+            </div>
+            <h2 id="window-title-welcome" class="font-label text-label-md text-ink" data-design-text-token="label-md">welcome.md</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">~/taha</span>
+          </div>
+
+          <!-- Window Body -->
+          <div class="p-xl lg:p-2xl flex flex-col gap-xl">
+
+            <!-- Intro Copy Block -->
+            <div class="flex flex-col gap-md">
+              <!-- COMPONENT: typography-label -->
+              <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-primary">Full stack and mobile developer, India</span>
+
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-ink text-balance">I build web and mobile products and <span class="ship-them-highlight bg-secondary text-on-secondary border-2 border-ink rounded-sm px-sm inline-block"><span class="relative z-10">ship them</span></span> live.</h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">React, React Native and FastAPI developer. Previously Founding Developer at JIME Developers.</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-md">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-action="projects" class="inline-flex items-center justify-center gap-sm px-xl py-md bg-primary text-on-primary border-2 border-ink rounded-md os-btn-shadow font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                <span data-design-text-token="label-lg">See my projects</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="contact" class="inline-flex items-center justify-center gap-sm px-xl py-md bg-surface-container-lowest text-ink border-2 border-ink rounded-md os-btn-shadow font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                <span data-design-text-token="label-lg">Say hello</span>
+              </button>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-md items-stretch pt-sm border-t-2 border-ink">
+              <!-- Stat 1 -->
+              <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-low border-2 border-ink rounded-md p-md flex flex-col justify-between gap-xs">
+                <h3 class="stat-counter font-title text-title-md text-ink tabular-nums" data-count-target="3" data-count-suffix data-design-text-token="title-md">3</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">live projects</p>
+              </article>
+
+              <!-- Stat 2 -->
+              <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-low border-2 border-ink rounded-md p-md flex flex-col justify-between gap-xs">
+                <h3 class="stat-counter font-title text-title-md text-ink tabular-nums" data-count-target="100" data-count-suffix="+" data-design-text-token="title-md">100+</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">backend tests on MakerMemo</p>
+              </article>
+
+              <!-- Stat 3 -->
+              <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-low border-2 border-ink rounded-md p-md flex flex-col justify-between gap-xs">
+                <h3 class="stat-counter font-title text-title-md text-ink tabular-nums" data-count-target="400" data-count-suffix="+" data-design-text-token="title-md">400+</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google Cloud labs</p>
+              </article>
+
+              <!-- Stat 4 -->
+              <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-low border-2 border-ink rounded-md p-md flex flex-col justify-between gap-xs">
+                <h3 class="stat-counter font-title text-title-md text-ink tabular-nums" data-count-target="200" data-count-suffix="+" data-design-text-token="title-md">200+</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">students helped</p>
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Surrounding Desktop Widgets Row: Dark Terminal + Tangerine Sticky Note -->
+        <div class="w-full max-w-3xl grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-xl items-start">
+
+          <!-- Small Dark Terminal Widget: MakerMemo Deploy -->
+          <aside aria-label="MakerMemo deploy terminal" class="bg-terminal-bg text-terminal-fg border-2 border-ink rounded-md os-card-shadow overflow-hidden">
+            <div class="border-b-2 border-outline-variant px-md py-xs flex items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-terminal-fg" data-design-text-token="label-sm">zsh — makermemo</span>
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-terminal-success" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-terminal-success inline-block" aria-hidden="true"></span>
+                live
+              </span>
+            </div>
+            <div class="p-md font-label text-label-md flex flex-col gap-xs tabular-nums">
+              <p class="os-term-line text-terminal-fg" style="animation-delay: 80ms;" data-design-text-token="label-md">$ deploy makermemo --prod</p>
+              <p class="os-term-line text-terminal-success" style="animation-delay: 200ms;" data-design-text-token="label-md">[build] ok (vite + fastapi)</p>
+              <p class="os-term-line text-terminal-success" style="animation-delay: 320ms;" data-design-text-token="label-md">[tests] ok (104/104 passed)</p>
+              <p class="os-term-line text-secondary" style="animation-delay: 440ms;" data-design-text-token="label-md">[status] live at makermemo.app</p>
+            </div>
+          </aside>
+
+          <!-- Tangerine Sticky Note: Azure Certification -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="os-sticky-enter bg-secondary text-on-secondary border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-sm uppercase text-on-secondary" data-design-text-token="label-sm">note.txt</span>
+              <span class="material-symbols-outlined text-title-md text-on-secondary" aria-hidden="true">push_pin</span>
+            </header>
+            <div>
+              <p class="font-title text-title-md text-on-secondary" data-design-text-token="title-md">Microsoft Certified: Azure Fundamentals, 2026</p>
+            </div>
+            <footer class="pt-xs border-t-2 border-ink flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-secondary" data-design-text-token="label-sm">AZ-900</span>
+              <span class="font-label text-label-sm text-on-secondary" data-design-text-token="label-sm">Verified</span>
+            </footer>
+          </article>
+
+        </div>
+
+      </div>
+
+      <!-- Right Desktop Icons Rail: Profile & Contact -->
+      <nav aria-label="Profile and contact" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <button type="button" data-window-trigger="about" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 60ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">About</span>
+        </button>
+
+        <button type="button" data-window-trigger="stack" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 110ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Stack</span>
+        </button>
+
+        <button type="button" data-window-trigger="resume" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 160ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Resume</span>
+        </button>
+
+        <button type="button" data-window-trigger="contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" style="animation-delay: 210ms;" class="os-desktop-icon w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-secondary border-2 border-ink os-shadow-sm flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Contact</span>
+        </button>
+      </nav>
+
+    </main>
+
+    <!-- Bottom OS Taskbar -->
+    <footer class="sticky bottom-0 z-30 bg-surface-container-lowest border-t-2 border-ink px-lg py-sm">
+      <div class="max-w-screen-2xl mx-auto flex items-center justify-between gap-md">
+
+        <!-- Taskbar Core: Home + Terminal + All Windows -->
+        <nav aria-label="Taskbar" class="flex items-center gap-sm flex-wrap">
+          <button type="button" aria-label="Home" class="inline-flex items-center gap-xs px-md py-xs bg-primary text-on-primary border-2 border-ink rounded-md os-shadow-sm font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Home</span>
+          </button>
+
+          <button type="button" aria-label="Terminal" class="inline-flex items-center gap-xs px-md py-xs bg-terminal-bg text-terminal-fg border-2 border-ink rounded-md os-shadow-sm font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-md">Terminal</span>
+          </button>
+
+          <span class="w-0.5 h-6 bg-outline-variant mx-xs hidden sm:inline-block" aria-hidden="true"></span>
+
+          <!-- All Windows -->
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs bg-primary-container text-on-primary-container border-2 border-ink rounded-md font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">welcome.md</span>
+          </button>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md">MakerMemo</span>
+          </button>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md">VibeKit</span>
+          </button>
+
+          <button type="button" class="hidden lg:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md">SecureScope</span>
+          </button>
+
+          <button type="button" class="hidden xl:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md">All Windows (8)</span>
+          </button>
+        </nav>
+
+        <!-- Right: Window Count Badge -->
+        <div class="hidden sm:flex items-center gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">tahaOS v1.0</span>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById('ist-clock');
+      if (!clockEl) return;
+
+      function updateIST() {
+        try {
+          const now = new Date();
+          const timeStr = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(now);
+          const dateStr = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short'
+          }).format(now);
+          clockEl.textContent = `IST ${timeStr} · ${dateStr}`;
+        } catch (e) {
+          // Fallback if Intl fails
+        }
+      }
+
+      updateIST();
+      setInterval(updateIST, 1000);
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const counters = document.querySelectorAll('.stat-counter');
+      if (!prefersReducedMotion && counters.length) {
+        const duration = 280;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counters.forEach((el) => {
+            const target = parseInt(el.getAttribute('data-count-target') || '0', 10);
+            const suffix = el.getAttribute('data-count-suffix') || '';
+            const current = Math.round(target * eased);
+            el.textContent = `${current}${suffix}`;
+          });
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+
+
+
+</body></html>

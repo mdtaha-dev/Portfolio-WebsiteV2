@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>taha.dev — SecureScope</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F6F3EA',
+        'ink': '#171A17',
+        'forest-green': '#1F6F50',
+        'tangerine': '#FF8A3D',
+        'on-tangerine': '#171A17',
+        'terminal-bg': '#171A17',
+        'terminal-fg': '#F6F3EA',
+        'terminal-success': '#6EBA96',
+        'primary': '#1F6F50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A5F3CC',
+        'on-primary-container': '#002114',
+        'secondary': '#FF8A3D',
+        'on-secondary': '#171A17',
+        'surface': '#F6F3EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EEE5',
+        'surface-container': '#EBE8DF',
+        'surface-container-high': '#E5E2DA',
+        'on-surface': '#171A17',
+        'on-surface-variant': '#3F4943',
+        'outline': '#171A17',
+        'outline-variant': '#C9C6BE',
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'window-focus': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'window-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'window-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .paper-grid {
+      background-color: #F6F3EA;
+      background-image:
+        linear-gradient(to right, rgba(23, 26, 23, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 26, 23, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .os-window-shadow { box-shadow: 6px 6px 0 #171A17; }
+    .os-card-shadow { box-shadow: 4px 4px 0 #171A17; }
+    .os-btn-shadow { box-shadow: 3px 3px 0 #171A17; }
+    .os-btn-shadow:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #171A17; }
+    .os-btn-shadow:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 #171A17; }
+    .os-shadow-sm { box-shadow: 2px 2px 0 #171A17; }
+
+    @keyframes osWindowGrow {
+      from { opacity: 0; transform: translateX(-28px) scale(0.92); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes osFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ssScanLine {
+      0% { opacity: 0; transform: translateY(0); }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(112px); }
+    }
+    @keyframes ssSuspectHighlight {
+      0% { background-color: transparent; color: #F6F3EA; border-color: transparent; }
+      100% { background-color: #FF8A3D; color: #171A17; border-color: #171A17; }
+    }
+    @keyframes ssBadgePop {
+      0% { opacity: 0; transform: scale(0.72); }
+      70% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .os-window-grow {
+      transform-origin: left center;
+      animation: osWindowGrow 260ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+    }
+    .os-fade-up {
+      animation: osFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) 1 both;
+    }
+    .ss-scan-line {
+      animation: ssScanLine 360ms linear 380ms 1 both;
+    }
+    .ss-suspect-line {
+      animation: ssSuspectHighlight 220ms ease-out 660ms 1 both;
+    }
+    .ss-severity-pop {
+      animation: ssBadgePop 240ms cubic-bezier(0.34, 1.56, 0.64, 1) 800ms 1 both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .os-window-grow,
+      .os-fade-up,
+      .ss-scan-line,
+      .ss-suspect-line,
+      .ss-severity-pop {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .ss-scan-line {
+        display: none !important;
+      }
+      .os-btn-shadow {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grid text-ink font-body antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Top OS Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+      <!-- Left: Brand -->
+      <div class="flex items-center gap-sm">
+        <span class="w-6 h-6 rounded-sm bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">terminal</span>
+        </span>
+        <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">taha.dev</span>
+      </div>
+
+      <!-- Center: Availability Status Pill -->
+      <div class="hidden sm:flex items-center">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full border-2 border-ink bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Open to full stack and mobile roles</span>
+        </span>
+      </div>
+
+      <!-- Right: Live IST Clock -->
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-md text-on-surface-variant tabular-nums" id="ist-clock" data-design-text-token="label-md">IST 20:24:57 · Thu 31 Dec</span>
+      </div>
+    </header>
+
+    <!-- Desktop Canvas Area -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[120px_1fr_120px] gap-xl px-lg py-xl items-start max-w-screen-2xl w-full mx-auto">
+
+      <!-- Left Desktop Icons Rail: Projects & Experience -->
+      <nav aria-label="Projects and experience" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <button type="button" data-window-trigger="makermemo" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">MakerMemo</span>
+        </button>
+
+        <button type="button" data-window-trigger="vibekit" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">VibeKit</span>
+        </button>
+
+        <!-- Active: SecureScope -->
+        <button type="button" aria-current="page" data-window-trigger="securescope" data-component-id="card-interactive-active" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_open</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">SecureScope</span>
+        </button>
+
+        <button type="button" data-window-trigger="experience" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Experience</span>
+        </button>
+      </nav>
+
+      <!-- Center Workspace: Open SecureScope Window -->
+      <div class="flex flex-col items-center justify-center w-full max-w-4xl mx-auto">
+
+        <section aria-labelledby="window-title-securescope" class="os-window-grow w-full bg-surface-container-lowest border-2 border-ink rounded-md os-window-shadow overflow-hidden">
+          <!-- Window Title Bar -->
+          <div class="bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-3 h-3 rounded-full bg-secondary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-primary border-2 border-ink inline-block" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-surface-container-lowest border-2 border-ink inline-block" aria-hidden="true"></span>
+            </div>
+            <h2 id="window-title-securescope" class="font-label text-label-md text-ink" data-design-text-token="label-md">SecureScope</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">~/projects/securescope</span>
+          </div>
+
+          <!-- Window Sub-header: Label + Tabs -->
+          <div class="bg-surface-container-low border-b-2 border-ink px-xl py-md flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm border-2 border-ink bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Project</span>
+            </div>
+
+            <div role="tablist" aria-label="SecureScope sections" class="flex items-center gap-sm">
+              <button type="button" role="tab" aria-selected="true" data-tab-target="overview" class="tab-btn px-md py-xs rounded-md border-2 border-ink bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Overview</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab-target="built" class="tab-btn px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest text-ink hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">What I built</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab-target="stack" class="tab-btn px-md py-xs rounded-md border-2 border-ink bg-surface-container-lowest text-ink hover:bg-surface-container font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Stack</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Window Body -->
+          <div class="p-xl lg:p-2xl">
+
+            <!-- Tab Panel: Overview (Default Active) -->
+            <div data-tab-panel="overview" class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.95fr] gap-2xl items-start">
+
+              <!-- Left Column: Copy, Stack Chips, Actions -->
+              <div class="flex flex-col gap-lg">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" style="--d: 140ms;" class="os-fade-up font-headline text-headline-lg text-ink text-balance">Turn raw server and auth logs into a structured threat report.</h1>
+
+                <p style="--d: 190ms;" class="os-fade-up font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Paste raw server or authentication logs and immediately get a structured threat report with severity ratings, highlighted flagged lines, and concrete recommended actions.
+                </p>
+
+                <p style="--d: 240ms;" class="os-fade-up font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  FastAPI and Python backend parses noisy log streams and pairs them with Groq API inference to surface brute-force attempts, suspicious payloads, and remediation steps.
+                </p>
+
+                <!-- Stack Chips -->
+                <div style="--d: 290ms;" class="os-fade-up flex flex-wrap items-center gap-sm pt-xs">
+                  <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-low font-label text-label-md text-ink" data-design-text-token="label-md">React</span>
+                  <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-low font-label text-label-md text-ink" data-design-text-token="label-md">FastAPI</span>
+                  <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-low font-label text-label-md text-ink" data-design-text-token="label-md">Python</span>
+                  <span class="px-md py-xs rounded-md border-2 border-ink bg-surface-container-low font-label text-label-md text-ink" data-design-text-token="label-md">Groq API</span>
+                </div>
+
+                <!-- Buttons -->
+                <div style="--d: 340ms;" class="os-fade-up flex flex-wrap items-center gap-md pt-sm">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md bg-primary text-on-primary border-2 border-ink rounded-md os-btn-shadow font-label text-label-lg transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                    <span data-design-text-token="label-lg">Live demo</span>
+                  </button>
+
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md bg-surface-container-lowest text-ink border-2 border-ink rounded-md os-btn-shadow font-label text-label-lg transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                    <span data-design-text-token="label-lg">GitHub</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Column: Illustration of Log Lines with Highlighted Line + Severity Badge -->
+              <div class="flex flex-col gap-md">
+
+                <!-- Raw Log Stream Card -->
+                <div style="--d: 220ms;" class="os-fade-up bg-terminal-bg text-terminal-fg border-2 border-ink rounded-md os-card-shadow overflow-hidden">
+                  <div class="border-b-2 border-outline-variant px-md py-xs flex items-center justify-between gap-sm">
+                    <span class="font-label text-label-sm text-terminal-fg" data-design-text-token="label-sm">auth.log — 4 lines</span>
+                    <span class="ss-severity-pop px-sm py-xs rounded-sm bg-secondary text-on-secondary border border-ink font-label text-label-sm" data-design-text-token="label-sm">HIGH SEVERITY</span>
+                  </div>
+                  <div class="relative overflow-hidden p-md font-label text-label-sm flex flex-col gap-xs tabular-nums">
+                    <div class="ss-scan-line pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-primary-container" aria-hidden="true"></div>
+                    <p class="text-terminal-success" data-design-text-token="label-sm">02:14:01 [ok] user=taha ip=10.0.0.4</p>
+                    <p class="text-terminal-fg" data-design-text-token="label-sm">02:14:08 [ok] GET /api/health 200</p>
+                    <p class="ss-suspect-line bg-secondary text-on-secondary px-sm py-xs rounded-sm border border-ink" data-design-text-token="label-sm">02:14:19 [warn] 48 failed SSH logins ip=198.51.100.42</p>
+                    <p class="text-terminal-fg" data-design-text-token="label-sm">02:14:25 [ok] GET /robots.txt 200</p>
+                  </div>
+                </div>
+
+                <!-- Structured Threat Report Output -->
+                <div style="--d: 640ms;" class="os-fade-up bg-surface-container-lowest border-2 border-ink rounded-md os-card-shadow p-lg flex flex-col gap-sm">
+                  <div class="flex items-center justify-between border-b-2 border-ink pb-sm">
+                    <span class="inline-flex items-center gap-xs font-label text-label-md text-ink" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">shield</span>
+                      Threat Report
+                    </span>
+                    <span class="ss-severity-pop px-sm py-xs rounded-full bg-secondary text-on-secondary border-2 border-ink font-label text-label-sm" data-design-text-token="label-sm">Severity: High</span>
+                  </div>
+
+                  <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">
+                    Repeated SSH brute-force attempts detected from 198.51.100.42 on line 3.
+                  </p>
+
+                  <div style="--d: 920ms;" class="os-fade-up bg-primary-container border-2 border-ink rounded-sm p-sm flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Action: Block IP &amp; enforce key-only SSH</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Tab Panel: What I built -->
+            <div data-tab-panel="built" hidden class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+              <article class="h-full bg-surface-container-low border-2 border-ink rounded-md p-lg flex flex-col gap-sm">
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Log Parser &amp; Triage</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Normalizes raw server and auth log lines before sending structured context for threat analysis.
+                </p>
+              </article>
+              <article class="h-full bg-surface-container-low border-2 border-ink rounded-md p-lg flex flex-col gap-sm">
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Severity &amp; Flagged Lines</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Assigns clear severity ratings and maps each finding directly back to the exact offending log line.
+                </p>
+              </article>
+              <article class="h-full bg-surface-container-low border-2 border-ink rounded-md p-lg flex flex-col gap-sm">
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Recommended Actions</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Generates actionable remediation steps so engineers can respond without sifting through noise.
+                </p>
+              </article>
+            </div>
+
+            <!-- Tab Panel: Stack -->
+            <div data-tab-panel="stack" hidden class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+              <article class="h-full bg-surface-container-low border-2 border-ink rounded-md p-lg flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Frontend</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  React UI for pasting raw logs, inspecting flagged lines, and reviewing severity-grouped reports.
+                </p>
+              </article>
+              <article class="h-full bg-surface-container-low border-2 border-ink rounded-md p-lg flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Analysis Engine</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  FastAPI and Python service calling the Groq API for fast, structured threat classification.
+                </p>
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Desktop Icons Rail: Profile & Contact -->
+      <nav aria-label="Profile and contact" class="grid grid-cols-4 lg:grid-cols-1 gap-md justify-items-center">
+        <button type="button" data-window-trigger="about" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">About</span>
+        </button>
+
+        <button type="button" data-window-trigger="stack" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Stack</span>
+        </button>
+
+        <button type="button" data-window-trigger="resume" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-surface-container-lowest border-2 border-ink os-shadow-sm flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Resume</span>
+        </button>
+
+        <button type="button" data-window-trigger="contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-28 p-sm rounded-md border-2 border-transparent hover:border-ink hover:bg-surface-container-lowest transition-colors duration-state-change flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="w-12 h-12 rounded-md bg-secondary border-2 border-ink os-shadow-sm flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+          </span>
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Contact</span>
+        </button>
+      </nav>
+
+    </main>
+
+    <!-- Bottom OS Taskbar -->
+    <footer class="sticky bottom-0 z-30 bg-surface-container-lowest border-t-2 border-ink px-lg py-sm">
+      <div class="max-w-screen-2xl mx-auto flex items-center justify-between gap-md">
+
+        <!-- Taskbar Core: Home + Terminal + All Windows -->
+        <nav aria-label="Taskbar" class="flex items-center gap-sm flex-wrap">
+          <button type="button" aria-label="Home" class="inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md os-shadow-sm hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Home</span>
+          </button>
+
+          <button type="button" aria-label="Terminal" class="inline-flex items-center gap-xs px-md py-xs bg-terminal-bg text-terminal-fg border-2 border-ink rounded-md os-shadow-sm font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-md">Terminal</span>
+          </button>
+
+          <span class="w-0.5 h-6 bg-outline-variant mx-xs hidden sm:inline-block" aria-hidden="true"></span>
+
+          <!-- All Windows -->
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md">welcome.md</span>
+          </button>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md">MakerMemo</span>
+          </button>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder</span>
+            <span data-design-text-token="label-md">VibeKit</span>
+          </button>
+
+          <button type="button" aria-current="page" class="inline-flex items-center gap-xs px-md py-xs bg-primary-container text-on-primary-container border-2 border-ink rounded-md font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">SecureScope</span>
+          </button>
+
+          <button type="button" class="hidden xl:inline-flex items-center gap-xs px-md py-xs bg-surface-container-low text-ink border-2 border-ink rounded-md hover:bg-surface-container-lowest font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md">All Windows (8)</span>
+          </button>
+        </nav>
+
+        <!-- Right: OS Version -->
+        <div class="hidden sm:flex items-center gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">tahaOS v1.0</span>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById('ist-clock');
+      if (clockEl) {
+        function updateIST() {
+          try {
+            const now = new Date();
+            const timeStr = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false
+            }).format(now);
+            const dateStr = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Kolkata',
+              weekday: 'short',
+              day: '2-digit',
+              month: 'short'
+            }).format(now);
+            clockEl.textContent = `IST ${timeStr} · ${dateStr}`;
+          } catch (e) {}
+        }
+        updateIST();
+        setInterval(updateIST, 1000);
+      }
+
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('[data-tab-panel]');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab-target');
+          tabButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            b.classList.toggle('bg-primary', isSelected);
+            b.classList.toggle('text-on-primary', isSelected);
+            b.classList.toggle('bg-surface-container-lowest', !isSelected);
+            b.classList.toggle('text-ink', !isSelected);
+          });
+          tabPanels.forEach((panel) => {
+            if (panel.getAttribute('data-tab-panel') === target) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>
