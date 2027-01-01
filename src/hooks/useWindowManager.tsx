@@ -219,6 +219,16 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        !event.shiftKey &&
+        !event.altKey &&
+        event.key.toLowerCase() === 'k'
+      ) {
+        event.preventDefault()
+        openWindow('terminal')
+        return
+      }
       if (event.key !== 'Escape') return
       const active = stateRef.current.active
       if (!active) return
@@ -229,7 +239,7 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [closeWindow])
+  }, [closeWindow, openWindow])
 
   const value = useMemo<WindowManager>(
     () => ({

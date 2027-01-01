@@ -45,6 +45,10 @@ function readMuted(): boolean {
   }
 }
 
+export function getAudioContext(): AudioContext | null {
+  return context
+}
+
 export function isMuted(): boolean {
   return muted
 }

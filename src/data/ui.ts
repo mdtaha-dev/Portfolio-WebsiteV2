@@ -73,6 +73,11 @@ export const ui = {
     unmuteSounds: 'Unmute sounds',
     soundOn: 'Sound on',
     soundMuted: 'Muted',
+    music: 'Music',
+    enableMusic: 'Turn on music',
+    disableMusic: 'Turn off music',
+    terminalShortcut: 'Ctrl K',
+    terminalShortcutMac: '⌘ K',
   },
   taskbarAria: {
     home: 'Home — welcome.md',

@@ -5,6 +5,7 @@ import type { TerminalCopy, TerminalLine } from '../types'
 export const terminalCopy: TerminalCopy = {
   help: [
     'Commands: help, ls, whoami, pwd, date, status, open <window>, focus <window>, minimize [window], close [window], clear',
+    'Shortcut: Ctrl K (⌘ K on Mac) opens and focuses the terminal from anywhere.',
   ],
   lsHint: 'Each name below is a window you can open with "open <name>".',
   whoami: [

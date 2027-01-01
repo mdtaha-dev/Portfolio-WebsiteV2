@@ -61,6 +61,7 @@ export function Window({
   const reduce = useReducedMotion()
   const focused = activeWindow === id
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   const dragRef = useRef<{
     pointerId: number
     startX: number
@@ -70,9 +71,15 @@ export function Window({
 
   useEffect(() => {
     if (focusTarget?.kind === 'window' && focusTarget.id === id) {
-      titleRef.current?.focus({ preventScroll: true })
+      // On mobile, leave the input alone until the visitor taps the terminal
+      // body so the soft keyboard does not open on its own.
+      const input =
+        id === 'terminal' && mode === 'desktop'
+          ? sectionRef.current?.querySelector<HTMLInputElement>('#terminal-input')
+          : null
+      ;(input ?? titleRef.current)?.focus({ preventScroll: true })
     }
-  }, [focusTarget, id])
+  }, [focusTarget, id, mode])
 
   const handleCopyLink = async () => {
     const url = windowUrl(id)
@@ -185,6 +192,7 @@ export function Window({
 
   return (
     <motion.section
+      ref={sectionRef}
       aria-labelledby={`window-title-${id}`}
       onPointerDownCapture={() => {
         if (mode === 'desktop' && !focused) {

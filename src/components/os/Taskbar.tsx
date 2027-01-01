@@ -5,7 +5,12 @@ import { useWindowManager } from '../../hooks/useWindowManager'
 import { Icon } from '../ui/Icon'
 import { AllWindowsLauncher } from './AllWindowsLauncher'
 
+const isMac =
+  typeof navigator !== 'undefined' &&
+  /Mac|iPod|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+
 export function Taskbar({ onResetIcons }: { onResetIcons?: () => void }) {
+  const shortcut = isMac ? ui.controls.terminalShortcutMac : ui.controls.terminalShortcut
   const {
     activeWindow,
     openWindows,
@@ -48,13 +53,17 @@ export function Taskbar({ onResetIcons }: { onResetIcons?: () => void }) {
 
           <button
             type="button"
-            aria-label={ui.openWindowAria(ui.terminal)}
+            aria-label={`${ui.openWindowAria(ui.terminal)} (${shortcut})`}
+            title={`${ui.openWindowAria(ui.terminal)} (${shortcut})`}
             aria-current={activeWindow === 'terminal' ? 'page' : undefined}
             onClick={() => openWindow('terminal')}
             className="inline-flex items-center gap-xs px-md py-xs bg-terminal-bg text-terminal-fg border-2 border-ink rounded-md os-shadow-sm font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             <Icon name="terminal" className="text-title-md" />
             <span>{ui.terminal}</span>
+            <kbd className="hidden md:inline-block px-xs rounded-sm border border-terminal-fg bg-terminal-bg font-label text-label-sm text-terminal-success">
+              {shortcut}
+            </kbd>
           </button>
 
           <span

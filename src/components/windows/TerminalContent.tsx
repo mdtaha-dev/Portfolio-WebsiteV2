@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type MouseEvent, type PointerEvent } from 'react'
+import { TerminalInput } from './TerminalInput'
 import { quickCommands, terminalCopy } from '../../data/terminal'
 import { ui } from '../../data/ui'
 import { allWindows, windowById, type WindowId } from '../../data/windows'
@@ -45,6 +46,29 @@ export function TerminalContent() {
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [input, setInput] = useState('')
   const clock = useISTClock(false)
+  const pointerDownRef = useRef<{ x: number; y: number } | null>(null)
+
+  const onBodyPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    pointerDownRef.current = { x: event.clientX, y: event.clientY }
+  }
+
+  const onBodyClick = (event: MouseEvent<HTMLDivElement>) => {
+    const target = event.target
+    if (
+      event.defaultPrevented ||
+      (target instanceof Element &&
+        target.closest('button, a[href], input, textarea, select, label'))
+    ) {
+      return
+    }
+    const down = pointerDownRef.current
+    pointerDownRef.current = null
+    // A drag means the visitor is selecting text to copy, not focusing the input.
+    if (down && Math.hypot(event.clientX - down.x, event.clientY - down.y) > 4) return
+    const selection = window.getSelection()
+    if (selection && !selection.isCollapsed && selection.toString().length > 0) return
+    document.getElementById('terminal-input')?.focus({ preventScroll: true })
+  }
 
   const runCommand = (raw: string) => {
     const trimmed = raw.trim()
@@ -145,7 +169,11 @@ export function TerminalContent() {
   }
 
   return (
-    <div className="bg-terminal-bg text-terminal-fg p-lg md:p-xl font-label text-label-md flex flex-col gap-lg min-h-[420px]">
+    <div
+      onPointerDown={onBodyPointerDown}
+      onClick={onBodyClick}
+      className="bg-terminal-bg text-terminal-fg p-lg md:p-xl font-label text-label-md flex flex-col gap-lg min-h-[max(420px,100%)]"
+    >
       <div className="flex flex-col gap-xs">
         <p className="text-terminal-success">{ui.terminalUi.prompt} whoami</p>
         {terminalCopy.whoami.map((line) => (
@@ -178,18 +206,12 @@ export function TerminalContent() {
         <label htmlFor="terminal-input" className="text-terminal-success shrink-0">
           {ui.terminalUi.prompt}
         </label>
-        <input
-          id="terminal-input"
-          type="text"
+        <TerminalInput
           value={input}
-          onChange={(e) => {
-            setInput(e.target.value)
+          onChange={(next) => {
+            setInput(next)
             playSound('type')
           }}
-          placeholder={ui.terminalUi.inputPlaceholder}
-          autoComplete="off"
-          spellCheck={false}
-          className="flex-1 min-w-0 bg-transparent text-terminal-fg placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-terminal-success font-label text-label-md"
         />
       </form>
 

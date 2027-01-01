@@ -2,18 +2,26 @@ import { useState } from 'react'
 import { profile } from '../../data/profile'
 import { ui } from '../../data/ui'
 import { useISTClock } from '../../hooks/useISTClock'
+import { isMusicEnabled, setMusicEnabled } from '../../lib/music'
 import { isMuted, playSound, setMuted } from '../../lib/sound'
 import { Icon } from '../ui/Icon'
 
 export function TopBar({ compact = false }: { compact?: boolean }) {
   const clock = useISTClock(!compact)
   const [muted, setMutedState] = useState(isMuted)
+  const [musicOn, setMusicOn] = useState(isMusicEnabled)
 
   const toggleMute = () => {
     const next = !muted
     setMutedState(next)
     setMuted(next)
     if (!next) playSound('click')
+  }
+
+  const toggleMusic = () => {
+    const next = !musicOn
+    setMusicOn(next)
+    setMusicEnabled(next)
   }
 
   return (
@@ -48,6 +56,18 @@ export function TopBar({ compact = false }: { compact?: boolean }) {
           <span className="hidden md:inline">
             {muted ? ui.controls.soundMuted : ui.controls.soundOn}
           </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-pressed={musicOn}
+          aria-label={musicOn ? ui.controls.disableMusic : ui.controls.enableMusic}
+          title={musicOn ? ui.controls.disableMusic : ui.controls.enableMusic}
+          className="min-h-11 md:min-h-0 inline-flex items-center gap-xs px-md py-xs rounded-md border-2 border-ink bg-surface-container-low text-ink font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+        >
+          <Icon name={musicOn ? 'music_note' : 'music_off'} className="text-title-md" />
+          <span className="hidden md:inline">{ui.controls.music}</span>
         </button>
 
         <span className="font-label text-label-md text-on-surface-variant tabular-nums">
