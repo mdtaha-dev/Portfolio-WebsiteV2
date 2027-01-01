@@ -4,6 +4,7 @@ import { ui } from '../../data/ui'
 import { allWindows, windowById, type WindowId } from '../../data/windows'
 import { useISTClock } from '../../hooks/useISTClock'
 import { useWindowManager } from '../../hooks/useWindowManager'
+import { TypedLine } from '../ui/TypedLine'
 
 interface HistoryEntry {
   command: string
@@ -146,9 +147,7 @@ export function TerminalContent() {
       <div className="flex flex-col gap-xs">
         <p className="text-terminal-success">{ui.terminalUi.prompt} whoami</p>
         {terminalCopy.whoami.map((line) => (
-          <p key={line} className="text-terminal-fg">
-            {line}
-          </p>
+          <TypedLine key={line} text={line} className="text-terminal-fg" />
         ))}
       </div>
 
@@ -160,12 +159,11 @@ export function TerminalContent() {
               <span>{entry.command}</span>
             </p>
             {entry.output.map((line) => (
-              <p
+              <TypedLine
                 key={line}
+                text={line}
                 className={entry.isError ? 'text-secondary' : 'text-terminal-fg'}
-              >
-                {line}
-              </p>
+              />
             ))}
           </div>
         ))}

@@ -28,7 +28,10 @@ interface ActiveWindowProps {
   mode: WindowMode
   position?: Point
   width?: number
+  maxHeight?: number
   zIndex?: number
+  origin?: Point
+  exitTarget?: Point
   onMove?: (id: WindowId, point: Point) => void
   onNudge?: (id: WindowId, dx: number, dy: number) => void
   showClose?: boolean
@@ -39,7 +42,10 @@ export function ActiveWindow({
   mode,
   position,
   width,
+  maxHeight,
   zIndex,
+  origin,
+  exitTarget,
   onMove,
   onNudge,
   showClose,
@@ -96,7 +102,10 @@ export function ActiveWindow({
       mode={mode}
       position={position}
       width={width}
+      maxHeight={maxHeight}
       zIndex={zIndex}
+      origin={origin}
+      exitTarget={exitTarget}
       onMove={onMove}
       onNudge={onNudge}
       showClose={showClose ?? (mode === 'desktop' || id !== 'welcome')}

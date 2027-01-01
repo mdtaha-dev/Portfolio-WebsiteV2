@@ -27,7 +27,7 @@ export function Taskbar({ onResetIcons }: { onResetIcons?: () => void }) {
     .map((meta) => meta.id)
 
   return (
-    <footer className="sticky bottom-0 z-30 bg-surface-container-lowest border-t-2 border-ink px-lg py-sm">
+    <footer className="shrink-0 z-30 bg-surface-container-lowest border-t-2 border-ink px-lg py-sm">
       <div className="max-w-screen-2xl mx-auto flex items-center justify-between gap-md">
         <nav aria-label={ui.aria.taskbar} className="flex items-center gap-sm flex-wrap">
           <button
@@ -79,6 +79,7 @@ export function Taskbar({ onResetIcons }: { onResetIcons?: () => void }) {
               >
                 <button
                   type="button"
+                  data-taskbar-id={id}
                   onClick={() => toggleWindow(id)}
                   aria-label={`${active ? ui.taskbarAria.minimizeWindow(meta.label) : ui.taskbarAria.focusWindow(meta.label)}${
                     minimized ? ` (${ui.controls.minimized})` : ''

@@ -1,4 +1,6 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import { EASE_OUT } from '../../lib/motion'
 import { ui } from '../../data/ui'
 import type { Point, WindowId } from '../../types'
 import { Icon } from '../ui/Icon'
@@ -17,6 +19,7 @@ interface DesktopIconProps {
     icon: string
     iconTone: 'primary' | 'ink' | 'secondary' | 'terminal'
   }
+  index?: number
   active: boolean
   draggable?: boolean
   position?: Point
@@ -28,6 +31,7 @@ interface DesktopIconProps {
 
 export function DesktopIcon({
   item,
+  index = 0,
   active,
   draggable = false,
   position,
@@ -44,6 +48,7 @@ export function DesktopIcon({
     moved: boolean
   } | null>(null)
   const suppressClickRef = useRef(false)
+  const reduce = useReducedMotion()
 
   const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     if (!draggable || !onBeginDrag || event.button !== 0) return
@@ -104,7 +109,10 @@ export function DesktopIcon({
   return (
     <>
       {position && <div className="w-28 h-[104px]" aria-hidden="true" />}
-      <button
+      <motion.button
+        initial={reduce ? false : { opacity: 0, scale: 0.85, y: 8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: EASE_OUT, delay: reduce ? 0 : Math.min(index * 0.05, 0.35) }}
         type="button"
         data-icon-id={item.id}
         onClick={onClick}
@@ -133,7 +141,7 @@ export function DesktopIcon({
           <Icon name={item.icon} className="text-headline-md" />
         </span>
         <span className="font-label text-label-md text-ink">{item.label}</span>
-      </button>
+      </motion.button>
     </>
   )
 }

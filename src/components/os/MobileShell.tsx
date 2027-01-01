@@ -27,7 +27,7 @@ export function MobileShell() {
         </>
       ) : (
         <div className="flex-1 flex flex-col">
-          <ActiveWindow id={activeWindow} mode="mobile" />
+          <ActiveWindow key={activeWindow} id={activeWindow} mode="mobile" />
         </div>
       )}
 

@@ -1,8 +1,10 @@
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { ui } from '../../data/ui'
 import type { Point, WindowId, WindowMode } from '../../types'
 import { useWindowManager, windowUrl } from '../../hooks/useWindowManager'
 import { Icon } from '../ui/Icon'
+import { EASE_OUT } from '../../lib/motion'
 
 interface WindowProps {
   id: WindowId
@@ -13,7 +15,10 @@ interface WindowProps {
   subHeader?: ReactNode
   position?: Point
   width?: number
+  maxHeight?: number
   zIndex?: number
+  origin?: Point
+  exitTarget?: Point
   onMove?: (id: WindowId, point: Point) => void
   onNudge?: (id: WindowId, dx: number, dy: number) => void
   showClose?: boolean
@@ -35,7 +40,10 @@ export function Window({
   subHeader,
   position,
   width,
+  maxHeight,
   zIndex,
+  origin,
+  exitTarget,
   onMove,
   onNudge,
   showClose = true,
@@ -49,6 +57,7 @@ export function Window({
     focusTarget,
     announce,
   } = useWindowManager()
+  const reduce = useReducedMotion()
   const focused = activeWindow === id
   const titleRef = useRef<HTMLHeadingElement>(null)
   const dragRef = useRef<{
@@ -73,8 +82,6 @@ export function Window({
       await navigator.clipboard.writeText(url)
       announce(ui.controls.linkCopied)
     } catch {
-      // Clipboard API can be blocked outside secure contexts; the address bar
-      // already holds the shareable URL for this window.
       announce(ui.controls.linkCopyFailed)
     }
   }
@@ -124,9 +131,25 @@ export function Window({
     onNudge(id, nudge.x, nudge.y)
   }
 
+  // Scale about the icon's center so the window appears to grow out of its
+  // desktop icon, and scale back toward its taskbar pill on minimize.
+  const openOrigin = origin && position
+    ? { x: origin.x - position.x, y: origin.y - position.y }
+    : { x: 0, y: 0 }
+  const closeOrigin = exitTarget && position
+    ? { x: exitTarget.x - position.x, y: exitTarget.y - position.y }
+    : { x: 0, y: 40 }
+
   const desktopStyle =
     mode === 'desktop'
-      ? { left: position?.x ?? 0, top: position?.y ?? 0, width, zIndex }
+      ? {
+          left: position?.x ?? 0,
+          top: position?.y ?? 0,
+          width,
+          ...(maxHeight ? { maxHeight } : {}),
+          zIndex,
+          ...(reduce ? {} : { transformOrigin: `${openOrigin.x}px ${openOrigin.y}px` }),
+        }
       : undefined
 
   const controlClass =
@@ -134,8 +157,29 @@ export function Window({
       ? 'w-11 h-11 rounded-md border-2 border-ink bg-surface-container-lowest text-ink os-shadow-sm flex items-center justify-center'
       : 'w-7 h-7 rounded-sm border-2 border-ink bg-surface-container-lowest text-ink flex items-center justify-center'
 
+  const motionProps =
+    mode === 'desktop' && !reduce
+      ? {
+          initial: { opacity: 0, scale: 0.12 },
+          animate: { opacity: 1, scale: 1 },
+          exit: {
+            opacity: 0,
+            scale: 0.12,
+            transformOrigin: `${closeOrigin.x}px ${closeOrigin.y}px`,
+          },
+          transition: { duration: 0.26, ease: EASE_OUT },
+        }
+      : mode === 'mobile' && !reduce
+        ? {
+            initial: { opacity: 0, y: 16 },
+            animate: { opacity: 1, y: 0 },
+            exit: { opacity: 0, y: 16 },
+            transition: { duration: 0.24, ease: EASE_OUT },
+          }
+        : {}
+
   return (
-    <section
+    <motion.section
       aria-labelledby={`window-title-${id}`}
       onPointerDownCapture={() => {
         if (mode === 'desktop' && !focused) {
@@ -150,18 +194,19 @@ export function Window({
       style={desktopStyle}
       className={
         mode === 'desktop'
-          ? `absolute bg-surface-container-lowest border-2 border-ink rounded-md ${
+          ? `absolute flex flex-col bg-surface-container-lowest border-2 border-ink rounded-md ${
               focused ? 'os-window-shadow' : 'os-shadow-sm'
             } overflow-hidden`
           : 'flex-1 flex flex-col border-0 rounded-none bg-surface-container-lowest overflow-hidden'
       }
+      {...motionProps}
     >
       <header
         onPointerDown={onHeaderPointerDown}
         onPointerMove={onHeaderPointerMove}
         onPointerUp={onHeaderPointerUp}
         onPointerCancel={onHeaderPointerUp}
-        className={`sticky top-0 z-30 bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md ${
+        className={`sticky top-0 z-30 shrink-0 bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md ${
           mode === 'desktop'
             ? 'touch-none select-none cursor-grab active:cursor-grabbing'
             : ''
@@ -261,15 +306,21 @@ export function Window({
 
       {subHeader && (
         <div
-          className={`bg-surface-container-low border-b-2 border-ink px-lg py-sm md:px-xl md:py-md`}
+          className={`shrink-0 bg-surface-container-low border-b-2 border-ink px-lg py-sm md:px-xl md:py-md`}
         >
           {subHeader}
         </div>
       )}
 
-      <div className={mode === 'mobile' ? 'flex-1 overflow-y-auto' : ''}>
+      <div
+        className={
+          mode === 'desktop'
+            ? 'flex-1 min-h-0 overflow-y-auto'
+            : 'flex-1 overflow-y-auto'
+        }
+      >
         {children}
       </div>
-    </section>
+    </motion.section>
   )
 }

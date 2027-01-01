@@ -7,7 +7,7 @@ export function TopBar({ compact = false }: { compact?: boolean }) {
   const clock = useISTClock(!compact)
 
   return (
-    <header className="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
+    <header className="sticky top-0 z-30 shrink-0 bg-surface-container-lowest border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md">
       <div className="flex items-center gap-sm">
         <span className="w-6 h-6 rounded-sm bg-primary text-on-primary border-2 border-ink flex items-center justify-center">
           <Icon name="terminal" className="text-body-sm" />

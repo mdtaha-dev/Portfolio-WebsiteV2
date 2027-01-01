@@ -4,6 +4,7 @@ import { DesktopIcon } from './DesktopIcon'
 interface IconRailProps {
   label: string
   items: WindowMeta[]
+  staggerStart?: number
   activeWindow: WindowId | null
   positions: Partial<Record<WindowId, Point>>
   onOpen: (id: WindowId) => void
@@ -15,6 +16,7 @@ interface IconRailProps {
 export function IconRail({
   label,
   items,
+  staggerStart = 0,
   activeWindow,
   positions,
   onOpen,
@@ -23,11 +25,15 @@ export function IconRail({
   onNudge,
 }: IconRailProps) {
   return (
-    <nav aria-label={label} className="grid grid-cols-1 gap-md justify-items-center">
-      {items.map((item) => (
+    <nav
+      aria-label={label}
+      className="grid grid-cols-1 gap-md justify-items-center max-h-full overflow-y-auto"
+    >
+      {items.map((item, index) => (
         <DesktopIcon
           key={item.id}
           item={item}
+          index={staggerStart + index}
           active={activeWindow === item.id}
           draggable={Boolean(onBeginDrag)}
           position={positions[item.id]}

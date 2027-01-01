@@ -1,30 +1,49 @@
+import { motion, useReducedMotion } from 'motion/react'
 import { deployWidget, hero, stats, stickyNote } from '../../data/profile'
 import { ui } from '../../data/ui'
 import { useWindowManager } from '../../hooks/useWindowManager'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { StatCard } from '../ui/StatCard'
+import { EASE_OUT, stagger, fadeUp } from '../../lib/motion'
 
 export function WelcomeContent() {
   const { openWindow } = useWindowManager()
+  const reduce = useReducedMotion()
 
   return (
-    <div className="p-lg md:p-xl lg:p-2xl flex flex-col gap-xl">
-      <div className="flex flex-col gap-md">
+    <motion.div
+      className="p-lg md:p-xl lg:p-2xl flex flex-col gap-xl"
+      variants={stagger(0.06)}
+      initial={reduce ? false : 'hidden'}
+      animate="show"
+    >
+      <motion.div className="flex flex-col gap-md" variants={fadeUp}>
         <span className="font-label text-label-md text-primary">{hero.eyebrow}</span>
         <h1 className="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">
           {hero.headlineLead}{' '}
-          <span className="bg-secondary text-on-secondary border-2 border-ink rounded-sm px-sm inline-block">
-            {hero.headlineHighlight}
+          <span className="relative inline-block px-sm">
+            <motion.span
+              aria-hidden="true"
+              className="absolute inset-0 bg-secondary border-2 border-ink rounded-sm"
+              style={{ originX: 0 }}
+              initial={reduce ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.28, ease: EASE_OUT, delay: 0.18 }}
+            />
+            <span className="relative text-on-secondary">{hero.headlineHighlight}</span>
           </span>{' '}
           {hero.headlineTail}
         </h1>
         <p className="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty max-w-prose">
           {hero.body}
         </p>
-      </div>
+      </motion.div>
 
-      <div className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-md">
+      <motion.div
+        className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-md"
+        variants={fadeUp}
+      >
         <Button onClick={() => openWindow('makermemo')} className="w-full md:w-auto">
           {ui.actions.seeProjects}
         </Button>
@@ -35,15 +54,21 @@ export function WelcomeContent() {
         >
           {ui.actions.sayHello}
         </Button>
-      </div>
+      </motion.div>
 
-      <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-md items-stretch pt-sm border-t-2 border-ink">
+      <motion.div
+        className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-md items-stretch pt-sm border-t-2 border-ink"
+        variants={fadeUp}
+      >
         {stats.map((stat) => (
           <StatCard key={stat.label} stat={stat} />
         ))}
-      </div>
+      </motion.div>
 
-      <div className="hidden md:grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-xl items-start">
+      <motion.div
+        className="hidden md:grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-xl items-start"
+        variants={fadeUp}
+      >
         <aside
           aria-label={ui.aria.deployTerminal}
           className="bg-terminal-bg text-terminal-fg border-2 border-ink rounded-md os-card-shadow overflow-hidden"
@@ -92,7 +117,7 @@ export function WelcomeContent() {
             </span>
           </footer>
         </article>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

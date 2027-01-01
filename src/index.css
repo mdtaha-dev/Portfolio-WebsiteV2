@@ -91,6 +91,20 @@
   --spacing-xl: 24px;
   --spacing-2xl: 32px;
   --spacing-3xl: 48px;
+
+  /*
+   * Tailwind v4 resolves max-w-* against --max-width-*, then --spacing-*,
+   * then --container-*. Named --spacing-* tokens above would otherwise shadow
+   * the width scale (max-w-2xl -> 32px), so declare width values explicitly.
+   * Paper max width is 40rem (640px).
+   */
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+  --max-width-2xl: 40rem;
+  --max-width-3xl: 48rem;
 }
 
 @layer base {
@@ -126,7 +140,7 @@
     background-size: 28px 28px;
   }
 
-  /* Hard ink-offset shadows from the Stitch screens (no motion). */
+  /* Hard ink-offset shadows from the Stitch screens. */
   .os-window-shadow { box-shadow: 6px 6px 0 #171A17; }
   .os-card-shadow { box-shadow: 4px 4px 0 #171A17; }
   .os-btn-shadow { box-shadow: 3px 3px 0 #171A17; }

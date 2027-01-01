@@ -54,7 +54,7 @@ export function ResumeContent() {
             <h1 className="font-headline text-headline-lg text-ink">{profile.name}</h1>
             <p className="font-title text-title-md text-primary">{profile.role}</p>
             <p className="font-label text-label-sm text-on-surface-variant">
-              {profile.shortLocation} · taha.dev · {profile.githubLabel} · {profile.linkedinLabel}
+              {profile.shortLocation} · {profile.githubLabel} · {profile.linkedinLabel}
             </p>
           </header>
 

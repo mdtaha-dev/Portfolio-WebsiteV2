@@ -1,8 +1,12 @@
+import { motion, useReducedMotion } from 'motion/react'
 import { makerMemoSample } from '../../../data/projects'
 import { ui } from '../../../data/ui'
 import { Icon } from '../../ui/Icon'
+import { EASE_OUT } from '../../../lib/motion'
 
 export function MakerMemoIllustration() {
+  const reduce = useReducedMotion()
+
   return (
     <div className="flex flex-col gap-md">
       <p className="font-label text-label-sm text-on-surface-variant uppercase">
@@ -25,14 +29,19 @@ export function MakerMemoIllustration() {
           {Array.from({ length: 40 }, (_, i) => {
             const height = 8 + Math.abs(Math.sin(i * 0.62) * 26)
             return (
-              <rect
+              <motion.rect
                 key={i}
                 x={i * 8}
-                y={(40 - height) / 2}
                 width="4"
-                height={height}
                 rx="2"
                 fill="#1F6F50"
+                initial={reduce ? { height, y: (40 - height) / 2 } : { height: 4, y: 18 }}
+                animate={{ height, y: (40 - height) / 2 }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : { duration: 0.28, ease: EASE_OUT, delay: i * 0.012 }
+                }
               />
             )
           })}

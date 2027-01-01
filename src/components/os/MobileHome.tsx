@@ -1,7 +1,9 @@
+import { motion, useReducedMotion } from 'motion/react'
 import { profile, stats } from '../../data/profile'
 import { ui } from '../../data/ui'
 import { appWindows } from '../../data/windows'
 import { useWindowManager } from '../../hooks/useWindowManager'
+import { EASE_OUT } from '../../lib/motion'
 import { Icon } from '../ui/Icon'
 import { StatCard } from '../ui/StatCard'
 import { ActiveWindow } from '../windows/ActiveWindow'
@@ -15,6 +17,7 @@ const tileTone = {
 
 export function MobileHome() {
   const { openWindow } = useWindowManager()
+  const reduce = useReducedMotion()
 
   return (
     <main className="flex-1 flex flex-col gap-lg px-lg py-lg w-full max-w-md mx-auto">
@@ -47,10 +50,17 @@ export function MobileHome() {
           aria-label={ui.aria.portfolioApps}
           className="grid grid-cols-3 gap-md"
         >
-          {appWindows.map((item) => (
-            <button
+          {appWindows.map((item, index) => (
+            <motion.button
               key={item.id}
               type="button"
+              initial={reduce ? false : { opacity: 0, y: 8, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.22,
+                ease: EASE_OUT,
+                delay: reduce ? 0 : Math.min(index * 0.04, 0.3),
+              }}
               onClick={() => openWindow(item.id)}
               aria-label={ui.openWindowAria(item.label)}
               className="w-full p-sm rounded-md border-2 border-ink bg-surface-container-lowest os-shadow-sm flex flex-col items-center gap-xs text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
@@ -61,7 +71,7 @@ export function MobileHome() {
                 <Icon name={item.icon} className="text-title-md" />
               </span>
               <span className="font-label text-label-sm text-ink">{item.label}</span>
-            </button>
+            </motion.button>
           ))}
         </nav>
       </section>
