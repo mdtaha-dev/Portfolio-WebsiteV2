@@ -15,7 +15,7 @@ import { getAudioContext } from './sound'
 const MUSIC_KEY = 'tahaos.music.enabled.v1'
 const BPM = 64
 const BEAT = 60 / BPM
-const MUSIC_LEVEL = 0.056
+const MUSIC_LEVEL = 0.1
 const FADE_IN_SECONDS = 4
 const FADE_OUT_SECONDS = 0.8
 
