@@ -57,6 +57,37 @@ export const ui = {
     quickCommands: 'Quick commands',
     inputPlaceholder: 'Type a command...',
   },
+  controls: {
+    minimize: 'Minimize',
+    close: 'Close',
+    copyLink: 'Copy link to window',
+    linkCopied: 'Link copied to clipboard',
+    linkCopyFailed: 'Could not copy link; use the address bar',
+    moveWindow: 'Move window',
+    moveIcon: 'Move icon',
+    windowMoveHint: 'Drag the title bar, or focus this button and use arrow keys to move',
+    iconMoveHint: 'Drag this icon, or focus it and use arrow keys to move',
+    resetIcons: 'Reset icon positions',
+    minimized: 'Minimized',
+  },
+  taskbarAria: {
+    home: 'Home — welcome.md',
+    focusWindow: (label: string) => `Show ${label}`,
+    minimizeWindow: (label: string) => `Minimize ${label}`,
+    closeWindow: (label: string) => `Close ${label}`,
+    launcher: 'All Windows',
+  },
+  announcements: {
+    opened: (title: string) => `Opened ${title}`,
+    focused: (title: string) => `Focused ${title}`,
+    minimized: (title: string) => `Minimized ${title}`,
+    closed: (title: string) => `Closed ${title}`,
+    windowMoved: (title: string, x: number, y: number) =>
+      `${title} moved to ${x}, ${y}`,
+    iconMoved: (label: string, x: number, y: number) =>
+      `${label} moved to ${x}, ${y}`,
+    iconsReset: 'Icon positions reset',
+  },
   openWindowAria: (label: string) => `Open ${label}`,
   aria: {
     projectsRail: 'Projects and experience',
@@ -68,5 +99,8 @@ export const ui = {
     appsAndWindows: 'Apps and windows',
     deployTerminal: 'MakerMemo deploy terminal',
     contactChannels: 'Direct contact details',
+    desktopStage: 'Desktop',
+    liveRegion: 'Desktop status',
+    windowControls: (title: string) => `Controls for ${title}`,
   },
 } as const

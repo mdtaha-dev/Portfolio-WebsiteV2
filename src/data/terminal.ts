@@ -1,90 +1,46 @@
-import type { TerminalCommand, TerminalLine } from '../types'
+import type { TerminalCopy, TerminalLine } from '../types'
 
-export const whoamiLines: TerminalLine[] = [
-  { text: 'Mohammed Taha' },
-  { text: 'stack : React, React Native, FastAPI' },
-  { text: 'location : Patna, Bihar' },
-  { text: 'prev : Founding Developer @ JIME Developers' },
-  { text: 'projects : MakerMemo, VibeKit Studio, SecureScope' },
-  { text: 'cert : Microsoft Certified: Azure Fundamentals (AZ-900)' },
-]
+// Static command copy. Window lists and runtime status are derived from the
+// window registry and the live window manager, never hardcoded here.
+export const terminalCopy: TerminalCopy = {
+  help: [
+    'Commands: help, ls, whoami, pwd, date, status, open <window>, focus <window>, minimize [window], close [window], clear',
+  ],
+  lsHint: 'Each name below is a window you can open with "open <name>".',
+  whoami: [
+    'Mohammed Taha',
+    'stack : React, React Native, FastAPI',
+    'location : Patna, Bihar',
+    'prev : Founding Developer @ JIME Developers',
+    'projects : MakerMemo, VibeKit Studio, SecureScope',
+    'cert : Microsoft Certified: Azure Fundamentals (AZ-900)',
+  ],
+  pwd: '~/taha',
+  openUsage: 'Usage: open <window> (try "help" for the window list)',
+  closeUsage: 'Usage: close [window] — closes the focused window if no name is given',
+  minimizeUsage: 'Usage: minimize [window] — minimizes the focused window if no name is given',
+  focusUsage: 'Usage: focus <window> — brings a window to the front',
+  statusEmpty: 'No windows are open. Try "open welcome".',
+  statusLine: (label, minimized, active) =>
+    `${label}${active ? ' [focused]' : ''}${minimized ? ' [minimized]' : ''}`,
+  notFound: (cmd) => `zsh: command not found: ${cmd}. Try "help".`,
+  unknownWindow: (name) => `zsh: no such window: ${name}. Try "help".`,
+  closed: (label) => `Closed ${label}`,
+  minimized: (label) => `Minimized ${label}`,
+  opened: (label) => `Opened ${label}`,
+}
 
-export const terminalCommands: TerminalCommand[] = [
-  {
-    command: 'help',
-    response: [
-      'Available commands: help, ls, whoami, open <window>, clear',
-      'Windows: welcome, about, experience, stack, resume, contact, terminal, makermemo, vibekit, securescope',
-    ],
-  },
-  {
-    command: 'ls',
-    response: [
-      'welcome.md  MakerMemo/  VibeKit/  SecureScope/  Experience.log  About.md  Stack.json  resume.pdf',
-    ],
-  },
-  {
-    command: 'whoami',
-    response: ['Mohammed Taha — React, React Native, FastAPI — Patna, Bihar.'],
-  },
-  {
-    command: 'open makermemo',
-    response: ['Opening MakerMemo project window...'],
-    opens: 'makermemo',
-  },
-  {
-    command: 'open vibekit',
-    response: ['Opening VibeKit Studio project window...'],
-    opens: 'vibekit',
-  },
-  {
-    command: 'open securescope',
-    response: ['Opening SecureScope project window...'],
-    opens: 'securescope',
-  },
-  {
-    command: 'open experience',
-    response: ['Opening Experience timeline window...'],
-    opens: 'experience',
-  },
-  {
-    command: 'open about',
-    response: ['Opening About window...'],
-    opens: 'about',
-  },
-  {
-    command: 'open stack',
-    response: ['Opening Stack window...'],
-    opens: 'stack',
-  },
-  {
-    command: 'open resume',
-    response: ['Opening resume.pdf window...'],
-    opens: 'resume',
-  },
-  {
-    command: 'open contact',
-    response: ['Opening Contact window...'],
-    opens: 'contact',
-  },
-  {
-    command: 'open terminal',
-    response: ['Opening Terminal window...'],
-    opens: 'terminal',
-  },
-  { command: 'open welcome', response: ['Returning home...'], opens: 'welcome' },
-  { command: 'clear', response: [] },
-]
+export const whoamiLines: TerminalLine[] = terminalCopy.whoami.map((text) => ({
+  text,
+}))
 
 export const quickCommands = [
   'help',
   'ls',
   'whoami',
+  'status',
   'open makermemo',
   'open experience',
-  'open contact',
+  'close',
   'clear',
 ]
-
-export const commandNotFound = (cmd: string) =>
-  `zsh: command not found: ${cmd}. Try "help".`

@@ -1,12 +1,8 @@
 import { useState, type FormEvent } from 'react'
-import {
-  commandNotFound,
-  quickCommands,
-  terminalCommands,
-  whoamiLines,
-} from '../../data/terminal'
+import { quickCommands, terminalCopy } from '../../data/terminal'
 import { ui } from '../../data/ui'
-import { windowById, type WindowId } from '../../data/windows'
+import { allWindows, windowById, type WindowId } from '../../data/windows'
+import { useISTClock } from '../../hooks/useISTClock'
 import { useWindowManager } from '../../hooks/useWindowManager'
 
 interface HistoryEntry {
@@ -15,32 +11,128 @@ interface HistoryEntry {
   isError?: boolean
 }
 
+function resolveWindow(raw: string): WindowId | null {
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/\.(md|log|json|pdf)$/, '')
+      .replace(/\/+$/, '')
+  const query = normalize(raw.trim())
+  if (!query) return null
+  return (
+    allWindows.find(
+      (item) =>
+        normalize(item.id) === query ||
+        normalize(item.label) === query ||
+        normalize(item.title) === query ||
+        normalize(item.path.split('/').pop() ?? '') === query,
+    )?.id ?? null
+  )
+}
+
 export function TerminalContent() {
-  const { openWindow } = useWindowManager()
+  const {
+    activeWindow,
+    openWindows,
+    minimizedWindows,
+    openWindow,
+    focusWindow,
+    minimizeWindow,
+    closeWindow,
+  } = useWindowManager()
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [input, setInput] = useState('')
+  const clock = useISTClock(false)
 
   const runCommand = (raw: string) => {
-    const cmd = raw.trim().toLowerCase()
-    if (!cmd) return
+    const trimmed = raw.trim()
+    if (!trimmed) return
+    const [cmd, ...args] = trimmed.toLowerCase().split(/\s+/)
+    const target = args.join(' ')
+
     if (cmd === 'clear') {
       setHistory([])
       return
     }
 
-    const match = terminalCommands.find((item) => item.command === cmd)
-    if (match?.opens && match.opens in windowById) {
-      openWindow(match.opens as WindowId)
+    let output: string[]
+    let isError = false
+
+    switch (cmd) {
+      case 'help':
+        output = [
+          ...terminalCopy.help,
+          `Windows: ${allWindows.map((item) => item.id).join(', ')}`,
+        ]
+        break
+      case 'ls':
+        output = [
+          terminalCopy.lsHint,
+          allWindows.map((item) => item.label).join('  '),
+        ]
+        break
+      case 'whoami':
+        output = [...terminalCopy.whoami]
+        break
+      case 'pwd':
+        output = [terminalCopy.pwd]
+        break
+      case 'date':
+        output = [clock]
+        break
+      case 'status':
+        output = openWindows.length
+          ? openWindows.map((id) =>
+              terminalCopy.statusLine(
+                windowById[id].label,
+                minimizedWindows.includes(id),
+                activeWindow === id,
+              ),
+            )
+          : [terminalCopy.statusEmpty]
+        break
+      case 'open':
+      case 'focus': {
+        const id = resolveWindow(target)
+        if (!id) {
+          output = [terminalCopy.unknownWindow(target || cmd)]
+          isError = true
+          break
+        }
+        if (cmd === 'open') openWindow(id)
+        else focusWindow(id)
+        output = [terminalCopy.opened(windowById[id].label)]
+        break
+      }
+      case 'minimize':
+      case 'min': {
+        const id = target ? resolveWindow(target) : activeWindow
+        if (!id || !openWindows.includes(id)) {
+          output = [target ? terminalCopy.unknownWindow(target) : terminalCopy.minimizeUsage]
+          isError = Boolean(target)
+          break
+        }
+        minimizeWindow(id)
+        output = [terminalCopy.minimized(windowById[id].label)]
+        break
+      }
+      case 'close': {
+        const id = target ? resolveWindow(target) : activeWindow
+        if (!id || !openWindows.includes(id)) {
+          output = [target ? terminalCopy.unknownWindow(target) : terminalCopy.closeUsage]
+          isError = Boolean(target)
+          break
+        }
+        closeWindow(id)
+        output = [terminalCopy.closed(windowById[id].label)]
+        break
+      }
+      default:
+        output = [terminalCopy.notFound(cmd)]
+        isError = true
     }
 
-    setHistory((current) => [
-      ...current,
-      {
-        command: cmd,
-        output: match ? match.response : [commandNotFound(cmd)],
-        isError: !match,
-      },
-    ])
+    setHistory((current) => [...current, { command: trimmed, output, isError }])
   }
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -53,9 +145,9 @@ export function TerminalContent() {
     <div className="bg-terminal-bg text-terminal-fg p-lg md:p-xl font-label text-label-md flex flex-col gap-lg min-h-[420px]">
       <div className="flex flex-col gap-xs">
         <p className="text-terminal-success">{ui.terminalUi.prompt} whoami</p>
-        {whoamiLines.map((line) => (
-          <p key={line.text} className="text-terminal-fg">
-            {line.text}
+        {terminalCopy.whoami.map((line) => (
+          <p key={line} className="text-terminal-fg">
+            {line}
           </p>
         ))}
       </div>
@@ -79,7 +171,10 @@ export function TerminalContent() {
         ))}
       </div>
 
-      <form onSubmit={onSubmit} className="flex items-center gap-sm border-t-2 border-outline-variant pt-md">
+      <form
+        onSubmit={onSubmit}
+        className="flex items-center gap-sm border-t-2 border-outline-variant pt-md"
+      >
         <label htmlFor="terminal-input" className="text-terminal-success shrink-0">
           {ui.terminalUi.prompt}
         </label>
@@ -91,7 +186,7 @@ export function TerminalContent() {
           placeholder={ui.terminalUi.inputPlaceholder}
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 min-w-0 bg-transparent text-terminal-fg placeholder:text-on-surface-variant focus:outline-none font-label text-label-md"
+          className="flex-1 min-w-0 bg-transparent text-terminal-fg placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-terminal-success font-label text-label-md"
         />
       </form>
 

@@ -6,8 +6,8 @@ import { MobileHome } from './MobileHome'
 import { TopBar } from './TopBar'
 
 export function MobileShell() {
-  const { activeWindow } = useWindowManager()
-  const isHome = activeWindow === 'welcome'
+  const { activeWindow, announcement } = useWindowManager()
+  const isHome = activeWindow === null || activeWindow === 'welcome'
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-container-lowest">
@@ -27,9 +27,13 @@ export function MobileShell() {
         </>
       ) : (
         <div className="flex-1 flex flex-col">
-          <ActiveWindow id={activeWindow} />
+          <ActiveWindow id={activeWindow} mode="mobile" />
         </div>
       )}
+
+      <div role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </div>
     </div>
   )
 }

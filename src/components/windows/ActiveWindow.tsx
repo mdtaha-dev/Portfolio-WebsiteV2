@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { WindowId } from '../../types'
+import type { Point, WindowId, WindowMode } from '../../types'
 import { ui } from '../../data/ui'
 import { projects } from '../../data/projects'
 import { windowById } from '../../data/windows'
@@ -23,7 +23,27 @@ const projectTabs = [
   { id: 'stack' as const, label: ui.sections.stack },
 ]
 
-export function ActiveWindow({ id }: { id: WindowId }) {
+interface ActiveWindowProps {
+  id: WindowId
+  mode: WindowMode
+  position?: Point
+  width?: number
+  zIndex?: number
+  onMove?: (id: WindowId, point: Point) => void
+  onNudge?: (id: WindowId, dx: number, dy: number) => void
+  showClose?: boolean
+}
+
+export function ActiveWindow({
+  id,
+  mode,
+  position,
+  width,
+  zIndex,
+  onMove,
+  onNudge,
+  showClose,
+}: ActiveWindowProps) {
   const [projectTab, setProjectTab] = useState<ProjectTab>('overview')
   const meta = windowById[id]
   const project = projects.find((item) => item.id === id)
@@ -73,8 +93,14 @@ export function ActiveWindow({ id }: { id: WindowId }) {
       title={meta.title}
       path={meta.path}
       category={meta.category}
+      mode={mode}
+      position={position}
+      width={width}
+      zIndex={zIndex}
+      onMove={onMove}
+      onNudge={onNudge}
+      showClose={showClose ?? (mode === 'desktop' || id !== 'welcome')}
       subHeader={subHeader}
-      showClose={id !== 'welcome'}
     >
       {content}
     </Window>

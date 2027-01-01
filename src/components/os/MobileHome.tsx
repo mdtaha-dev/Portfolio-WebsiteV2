@@ -14,7 +14,7 @@ const tileTone = {
 }
 
 export function MobileHome() {
-  const { activeWindow, openWindow } = useWindowManager()
+  const { openWindow } = useWindowManager()
 
   return (
     <main className="flex-1 flex flex-col gap-lg px-lg py-lg w-full max-w-md mx-auto">
@@ -31,7 +31,7 @@ export function MobileHome() {
         )}
       </section>
 
-      <ActiveWindow id={activeWindow} />
+      <ActiveWindow id="welcome" mode="mobile" showClose={false} />
 
       <section aria-label={ui.aria.highlights} className="grid grid-cols-2 gap-md items-stretch">
         {stats.map((stat) => (

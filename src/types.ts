@@ -98,8 +98,33 @@ export interface TerminalLine {
   text: string
 }
 
+export interface Point {
+  x: number
+  y: number
+}
+
+export type WindowMode = 'desktop' | 'mobile'
+
 export interface TerminalCommand {
   command: string
   response: string[]
   opens?: WindowId
+}
+
+export interface TerminalCopy {
+  help: string[]
+  lsHint: string
+  whoami: string[]
+  pwd: string
+  openUsage: string
+  closeUsage: string
+  minimizeUsage: string
+  focusUsage: string
+  statusEmpty: string
+  statusLine: (label: string, minimized: boolean, active: boolean) => string
+  notFound: (cmd: string) => string
+  unknownWindow: (name: string) => string
+  closed: (label: string) => string
+  minimized: (label: string) => string
+  opened: (label: string) => string
 }

@@ -122,6 +122,8 @@ export const rightRailWindows = windowRegistry
   .filter((w) => w.rail === 'right')
   .sort((a, b) => a.order - b.order)
 
-export const appWindows = windowRegistry
-  .filter((w) => w.id !== 'welcome')
+export const allWindows = windowRegistry
+  .slice()
   .sort((a, b) => a.order - b.order)
+
+export const appWindows = allWindows.filter((w) => w.id !== 'welcome')
