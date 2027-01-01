@@ -5,6 +5,7 @@ import { DesktopShell } from './components/os/DesktopShell'
 import { MobileShell } from './components/os/MobileShell'
 import { WindowManagerProvider } from './hooks/useWindowManager'
 import { useMediaQuery } from './hooks/useMediaQuery'
+import { attachSoundUnlock } from './lib/sound'
 
 const BOOT_KEY = 'tahaos.booted.v1'
 
@@ -22,6 +23,10 @@ export default function App() {
       // ignore
     }
     setBooting(false)
+  }, [])
+
+  useEffect(() => {
+    attachSoundUnlock()
   }, [])
 
   useEffect(() => {

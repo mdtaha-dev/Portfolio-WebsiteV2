@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { ui } from '../data/ui'
 import { windowById, type WindowId } from '../data/windows'
+import { playSound } from '../lib/sound'
 
 export type FocusTarget =
   | { kind: 'window'; id: WindowId; token: number }
@@ -119,6 +120,10 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const openWindow = useCallback((id: WindowId, options?: OpenOptions) => {
+    const prevState = stateRef.current
+    if (!prevState.order.includes(id) || prevState.minimized.includes(id)) {
+      playSound('open')
+    }
     setState((prev) => {
       const wasOpen = prev.order.includes(id)
       return {
@@ -157,6 +162,12 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const minimizeWindow = useCallback((id: WindowId) => {
+    if (
+      stateRef.current.order.includes(id) &&
+      !stateRef.current.minimized.includes(id)
+    ) {
+      playSound('minimize')
+    }
     setState((prev) => {
       if (!prev.order.includes(id)) return prev
       const minimized = prev.minimized.includes(id)
@@ -176,6 +187,7 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const closeWindow = useCallback((id: WindowId) => {
+    if (stateRef.current.order.includes(id)) playSound('close')
     setState((prev) => {
       if (!prev.order.includes(id)) return prev
       const order = prev.order.filter((item) => item !== id)

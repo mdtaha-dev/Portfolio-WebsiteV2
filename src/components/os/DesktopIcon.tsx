@@ -1,6 +1,7 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { EASE_OUT } from '../../lib/motion'
+import { beginDrag, endDrag, playHover } from '../../lib/sound'
 import { ui } from '../../data/ui'
 import type { Point, WindowId } from '../../types'
 import { Icon } from '../ui/Icon'
@@ -52,6 +53,7 @@ export function DesktopIcon({
 
   const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     if (!draggable || !onBeginDrag || event.button !== 0) return
+    beginDrag()
     const origin = onBeginDrag(item.id, event.currentTarget.getBoundingClientRect())
     dragRef.current = {
       pointerId: event.pointerId,
@@ -75,6 +77,7 @@ export function DesktopIcon({
   }
 
   const onPointerUp = (event: PointerEvent<HTMLButtonElement>) => {
+    endDrag()
     if (dragRef.current?.pointerId !== event.pointerId) return
     suppressClickRef.current = dragRef.current.moved
     dragRef.current = null
@@ -116,6 +119,7 @@ export function DesktopIcon({
         type="button"
         data-icon-id={item.id}
         onClick={onClick}
+        onPointerEnter={(event) => playHover(event.pointerType)}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

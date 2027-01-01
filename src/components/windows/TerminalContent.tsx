@@ -4,6 +4,7 @@ import { ui } from '../../data/ui'
 import { allWindows, windowById, type WindowId } from '../../data/windows'
 import { useISTClock } from '../../hooks/useISTClock'
 import { useWindowManager } from '../../hooks/useWindowManager'
+import { playSound } from '../../lib/sound'
 import { TypedLine } from '../ui/TypedLine'
 
 interface HistoryEntry {
@@ -133,6 +134,7 @@ export function TerminalContent() {
         isError = true
     }
 
+    if (isError) playSound('error')
     setHistory((current) => [...current, { command: trimmed, output, isError }])
   }
 
@@ -180,7 +182,10 @@ export function TerminalContent() {
           id="terminal-input"
           type="text"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value)
+            playSound('type')
+          }}
           placeholder={ui.terminalUi.inputPlaceholder}
           autoComplete="off"
           spellCheck={false}

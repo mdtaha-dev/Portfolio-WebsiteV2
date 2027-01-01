@@ -69,6 +69,10 @@ export const ui = {
     iconMoveHint: 'Drag this icon, or focus it and use arrow keys to move',
     resetIcons: 'Reset icon positions',
     minimized: 'Minimized',
+    muteSounds: 'Mute sounds',
+    unmuteSounds: 'Unmute sounds',
+    soundOn: 'Sound on',
+    soundMuted: 'Muted',
   },
   taskbarAria: {
     home: 'Home — welcome.md',

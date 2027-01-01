@@ -5,6 +5,7 @@ import type { Point, WindowId, WindowMode } from '../../types'
 import { useWindowManager, windowUrl } from '../../hooks/useWindowManager'
 import { Icon } from '../ui/Icon'
 import { EASE_OUT } from '../../lib/motion'
+import { beginDrag, endDrag, playSound } from '../../lib/sound'
 
 interface WindowProps {
   id: WindowId
@@ -81,14 +82,17 @@ export function Window({
       }
       await navigator.clipboard.writeText(url)
       announce(ui.controls.linkCopied)
+      playSound('copy')
     } catch {
       announce(ui.controls.linkCopyFailed)
+      playSound('error')
     }
   }
 
   const onHeaderPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (mode !== 'desktop' || !position || event.button !== 0) return
     if ((event.target as HTMLElement).closest('button')) return
+    beginDrag()
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -109,6 +113,7 @@ export function Window({
   }
 
   const onHeaderPointerUp = (event: PointerEvent<HTMLElement>) => {
+    endDrag()
     if (dragRef.current?.pointerId !== event.pointerId) return
     dragRef.current = null
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -265,6 +270,7 @@ export function Window({
               event.stopPropagation()
               void handleCopyLink()
             }}
+            data-sound="copy"
             aria-label={`${ui.controls.copyLink}: ${title}`}
             title={ui.controls.copyLink}
             className={`${controlClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink`}

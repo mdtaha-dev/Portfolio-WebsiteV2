@@ -53,9 +53,17 @@ export const experience: ExperienceRole[] = [
     period: 'Dec 2023 – Apr 2024',
     preview:
       'Deployed six WordPress client websites and set up a Koha library management system.',
-    bullets: [
-      'Translated business requirements into six WordPress websites and deployed them, putting all six clients live.',
-      'Set up the Koha library management system for college-wide cataloguing and day-to-day resource management.',
+    highlights: [
+      {
+        name: 'Client Websites',
+        description:
+          'Translated business requirements into six WordPress websites and deployed them, putting all six clients live.',
+      },
+      {
+        name: 'Koha Library',
+        description:
+          'Set up the Koha library management system for college-wide cataloguing and day-to-day resource management.',
+      },
     ],
   },
 ]

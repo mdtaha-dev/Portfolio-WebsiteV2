@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { contactChannels } from '../../data/contact'
 import { ui } from '../../data/ui'
 import { useISTClock } from '../../hooks/useISTClock'
+import { playSound } from '../../lib/sound'
 import { Icon } from '../ui/Icon'
 
 export function ContactContent() {
@@ -20,14 +21,17 @@ export function ContactContent() {
 
     if (!trimmedName) {
       setError(ui.form.errorName)
+      playSound('error')
       return
     }
     if (!emailValid) {
       setError(ui.form.errorEmail)
+      playSound('error')
       return
     }
     if (!trimmedMessage) {
       setError(ui.form.errorMessage)
+      playSound('error')
       return
     }
 

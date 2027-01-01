@@ -51,7 +51,6 @@ export interface ExperienceRole {
   period: string
   preview: string
   highlights?: ExperienceHighlight[]
-  bullets?: string[]
 }
 
 export interface ProjectCard {

@@ -58,14 +58,6 @@ export function ExperienceContent() {
                     ))}
                   </div>
                 )}
-
-                {item.bullets && (
-                  <ul className="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-on-surface-variant">
-                    {item.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
               </article>
             </li>
           ))}
