@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tahaOS terminal mark">
+  <!-- Green rounded square with a hard ink border, designed to stay legible at 16px. -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1F6F50" stroke="#171A17" stroke-width="4" />
+  <!-- Bold geometric ">" in off white. -->
+  <path
+    d="M15 17 L34 32 L15 47"
+    fill="none"
+    stroke="#F6F3EA"
+    stroke-width="9"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <!-- Tangerine underscore. -->
+  <rect x="36" y="40" width="16" height="8" rx="1.5" fill="#FF8A3D" />
+</svg>
