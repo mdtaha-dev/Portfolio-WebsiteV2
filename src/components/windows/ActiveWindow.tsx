@@ -10,6 +10,7 @@ import { AboutContent } from './AboutContent'
 import { ContactContent } from './ContactContent'
 import { ExperienceContent } from './ExperienceContent'
 import { ProjectContent } from './ProjectContent'
+import { ProjectsContent } from './ProjectsContent'
 import { ResumeContent } from './ResumeContent'
 import { StackContent } from './StackContent'
 import { TerminalContent } from './TerminalContent'
@@ -86,6 +87,8 @@ export function ActiveWindow({
         return <ContactContent />
       case 'terminal':
         return <TerminalContent />
+      case 'projects':
+        return <ProjectsContent />
       case 'makermemo':
       case 'vibekit':
       case 'securescope':

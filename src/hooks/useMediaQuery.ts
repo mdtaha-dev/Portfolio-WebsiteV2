@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+export const DESKTOP_QUERY = '(min-width: 768px)'
+
 export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(
     () => typeof window !== 'undefined' && window.matchMedia(query).matches,

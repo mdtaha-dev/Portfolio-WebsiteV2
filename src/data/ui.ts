@@ -19,6 +19,7 @@ export const ui = {
     sayHello: 'Say hello',
     liveDemo: 'Live demo',
     github: 'GitHub',
+    openProject: 'Open project',
     linkedin: 'LinkedIn',
     downloadResume: 'Download resume',
     sendMessage: 'Send message',

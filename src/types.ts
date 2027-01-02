@@ -6,6 +6,7 @@ export type WindowId =
   | 'resume'
   | 'contact'
   | 'terminal'
+  | 'projects'
   | 'makermemo'
   | 'vibekit'
   | 'securescope'

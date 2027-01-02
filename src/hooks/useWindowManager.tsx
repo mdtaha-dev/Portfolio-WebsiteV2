@@ -11,6 +11,7 @@ import {
 import { ui } from '../data/ui'
 import { windowById, type WindowId } from '../data/windows'
 import { playSound } from '../lib/sound'
+import { DESKTOP_QUERY } from './useMediaQuery'
 
 export type FocusTarget =
   | { kind: 'window'; id: WindowId; token: number }
@@ -22,10 +23,13 @@ interface WindowManagerState {
   active: WindowId | null
   focusTarget: FocusTarget | null
   announcement: string
+  // On mobile, closing a window opened from a list returns to that list.
+  returnTo: Partial<Record<WindowId, WindowId>>
 }
 
 interface OpenOptions {
   focusElement?: boolean
+  returnTo?: WindowId
 }
 
 interface WindowManager {
@@ -73,6 +77,7 @@ function initialState(): WindowManagerState {
     active: id ?? 'welcome',
     focusTarget: null,
     announcement: '',
+    returnTo: {},
   }
 }
 
@@ -126,6 +131,9 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
     }
     setState((prev) => {
       const wasOpen = prev.order.includes(id)
+      const returnTo = { ...prev.returnTo }
+      if (options?.returnTo) returnTo[id] = options.returnTo
+      else delete returnTo[id]
       return {
         order: wasOpen
           ? [...prev.order.filter((item) => item !== id), id]
@@ -139,6 +147,7 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
         announcement: wasOpen
           ? ui.announcements.focused(windowById[id].title)
           : ui.announcements.opened(windowById[id].title),
+        returnTo,
       }
     })
   }, [])
@@ -157,6 +166,7 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
             ? prev.focusTarget
             : { kind: 'window', id, token: ++focusToken },
         announcement: ui.announcements.focused(windowById[id].title),
+        returnTo: prev.returnTo,
       }
     })
   }, [])
@@ -192,6 +202,27 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
       if (!prev.order.includes(id)) return prev
       const order = prev.order.filter((item) => item !== id)
       const minimized = prev.minimized.filter((item) => item !== id)
+      const returnTo = { ...prev.returnTo }
+      const parent =
+        typeof window !== 'undefined' &&
+        !window.matchMedia(DESKTOP_QUERY).matches
+          ? returnTo[id]
+          : undefined
+      delete returnTo[id]
+
+      if (parent && parent !== id) {
+        const nextOrder = order.includes(parent) ? order : [...order, parent]
+        return {
+          ...prev,
+          order: nextOrder,
+          minimized: prev.minimized.filter((item) => item !== parent),
+          active: parent,
+          focusTarget: { kind: 'window', id: parent, token: ++focusToken },
+          announcement: ui.announcements.closed(windowById[id].title),
+          returnTo,
+        }
+      }
+
       const nextActive = topVisible(order, minimized)
       return {
         ...prev,
@@ -200,6 +231,7 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
         active: nextActive,
         focusTarget: nextFocusTarget(nextActive),
         announcement: ui.announcements.closed(windowById[id].title),
+        returnTo,
       }
     })
   }, [])

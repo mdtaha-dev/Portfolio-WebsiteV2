@@ -108,6 +108,16 @@ export const windowRegistry: WindowMeta[] = [
     rail: null,
     order: 9,
   },
+  {
+    id: 'projects',
+    label: 'Projects',
+    title: 'Projects',
+    path: '~/projects',
+    icon: 'folder_open',
+    iconTone: 'primary',
+    rail: null,
+    order: 10,
+  },
 ]
 
 export const windowById = Object.fromEntries(

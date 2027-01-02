@@ -4,7 +4,7 @@ import { BootScreen } from './components/os/BootScreen'
 import { DesktopShell } from './components/os/DesktopShell'
 import { MobileShell } from './components/os/MobileShell'
 import { WindowManagerProvider } from './hooks/useWindowManager'
-import { useMediaQuery } from './hooks/useMediaQuery'
+import { DESKTOP_QUERY, useMediaQuery } from './hooks/useMediaQuery'
 import { attachMusic, isMusicEnabled, startMusic } from './lib/music'
 import { attachSoundUnlock, isMuted, unlockAudio } from './lib/sound'
 
@@ -22,7 +22,7 @@ function shouldShowEntry(): boolean {
 }
 
 export default function App() {
-  const isDesktop = useMediaQuery('(min-width: 768px)')
+  const isDesktop = useMediaQuery(DESKTOP_QUERY)
   const [showEntry, setShowEntry] = useState(shouldShowEntry)
 
   const enterDesktop = useCallback(() => {

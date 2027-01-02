@@ -44,7 +44,7 @@ export function WelcomeContent() {
         className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-md"
         variants={fadeUp}
       >
-        <Button onClick={() => openWindow('makermemo')} className="w-full md:w-auto">
+        <Button onClick={() => openWindow('projects')} className="w-full md:w-auto">
           {ui.actions.seeProjects}
         </Button>
         <Button

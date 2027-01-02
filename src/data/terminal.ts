@@ -40,6 +40,7 @@ export const quickCommands = [
   'ls',
   'whoami',
   'status',
+  'open projects',
   'open makermemo',
   'open experience',
   'close',
