@@ -210,7 +210,7 @@ export function Window({
           ? `absolute flex flex-col bg-surface-container-lowest border-2 border-ink rounded-md ${
               focused ? 'os-window-shadow' : 'os-shadow-sm'
             } overflow-hidden`
-          : 'flex-1 flex flex-col border-0 rounded-none bg-surface-container-lowest overflow-hidden'
+          : 'flex-1 min-h-0 flex flex-col border-0 rounded-none bg-surface-container-lowest overflow-hidden'
       }
       {...motionProps}
     >
@@ -219,7 +219,7 @@ export function Window({
         onPointerMove={onHeaderPointerMove}
         onPointerUp={onHeaderPointerUp}
         onPointerCancel={onHeaderPointerUp}
-        className={`sticky top-0 z-30 shrink-0 bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md ${
+        className={`shrink-0 bg-surface-container border-b-2 border-ink px-lg py-sm flex items-center justify-between gap-md ${
           mode === 'desktop'
             ? 'touch-none select-none cursor-grab active:cursor-grabbing'
             : ''
@@ -330,7 +330,7 @@ export function Window({
         className={
           mode === 'desktop'
             ? 'flex-1 min-h-0 overflow-y-auto'
-            : 'flex-1 overflow-y-auto'
+            : 'flex-1 min-h-0 overflow-y-auto'
         }
       >
         {children}

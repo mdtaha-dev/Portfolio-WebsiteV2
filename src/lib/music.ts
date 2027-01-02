@@ -10,7 +10,7 @@
  * Shares the sound module's unlocked AudioContext but uses its own very quiet
  * gain bus so UI clicks stay clear.
  */
-import { getAudioContext } from './sound'
+import { getAudioContext, unlockAudio } from './sound'
 
 const MUSIC_KEY = 'tahaos.music.enabled.v1'
 const BPM = 64
@@ -52,6 +52,7 @@ const PHRASES: Array<Array<[number, number]>> = [
 let enabled = readEnabled()
 let attached = false
 let started = false
+let hasStartedOnce = false
 let fadeGain: GainNode | null = null
 let dryGain: GainNode | null = null
 let reverb: ConvolverNode | null = null
@@ -63,6 +64,11 @@ let phraseOrder: number[] = []
 let phrasePos = 0
 let nextPhraseAt = 0
 let seed = (Date.now() ^ 0x9e3779b9) >>> 0
+const listeners = new Set<() => void>()
+
+function notify(): void {
+  listeners.forEach((listener) => listener())
+}
 
 function readEnabled(): boolean {
   try {
@@ -80,6 +86,32 @@ export function isMusicEnabled(): boolean {
   return enabled
 }
 
+/** True only when the music engine is actually playing (not merely enabled). */
+export function isMusicPlaying(): boolean {
+  return started
+}
+
+export function subscribeMusic(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+/** Starts playback from a user gesture; no-op if audio is blocked or hidden. */
+export function startMusic(): void {
+  if (!enabled || document.hidden) return
+  const ctx = unlockAudio()
+  if (!ctx) return
+  if (ctx.state === 'running') {
+    start(ctx)
+  } else {
+    void ctx.resume().then(() => {
+      if (enabled && !document.hidden && !started && ctx.state === 'running') start(ctx)
+    }).catch(() => {})
+  }
+}
+
 export function setMusicEnabled(value: boolean): void {
   enabled = value
   try {
@@ -87,18 +119,10 @@ export function setMusicEnabled(value: boolean): void {
   } catch {
     // Storage can be unavailable; the choice still applies in memory.
   }
-  const ctx = getAudioContext()
   if (!value) {
     stop(0.5)
-    return
-  }
-  if (!ctx || document.hidden) return
-  if (ctx.state === 'running') {
-    start(ctx)
   } else {
-    void ctx.resume().then(() => {
-      if (enabled && !document.hidden && !started) start(ctx)
-    }).catch(() => {})
+    startMusic()
   }
 }
 
@@ -282,45 +306,38 @@ function start(ctx: AudioContext): void {
   if (!enabled || started || document.hidden) return
   ensureGraph(ctx)
   started = true
+  hasStartedOnce = true
   if (chordOrder.length === 0) chordOrder = shuffled(CHORDS.length)
   if (phraseOrder.length === 0) phraseOrder = shuffled(PHRASES.length)
   chordUntil = ctx.currentTime
   nextPhraseAt = ctx.currentTime + BEAT * 2
   rampFade(MUSIC_LEVEL, FADE_IN_SECONDS)
   schedule(ctx)
+  notify()
 }
 
 function stop(seconds: number): void {
+  const wasPlaying = started
   started = false
   if (timer !== null) {
     window.clearTimeout(timer)
     timer = null
   }
   rampFade(0.0001, seconds)
+  if (wasPlaying) notify()
 }
 
 export function attachMusic(): void {
   if (attached || typeof window === 'undefined') return
   attached = true
 
-  const onGesture = () => {
-    const ctx = getAudioContext()
-    if (!ctx || !enabled || started || document.hidden) return
-    void ctx.resume().then(() => {
-      const current = getAudioContext()
-      if (current && enabled && !started && !document.hidden) start(current)
-    }).catch(() => {})
-  }
-  window.addEventListener('pointerdown', onGesture, true)
-  window.addEventListener('keydown', onGesture, true)
-  window.addEventListener('click', onGesture, true)
-
+  // Playback starts only from explicit user actions (Enter desktop / Music
+  // button); the browser's autoplay policy is respected by unlockAudio().
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stop(FADE_OUT_SECONDS)
-    } else if (enabled) {
-      const ctx = getAudioContext()
-      if (ctx && ctx.state === 'running') start(ctx)
+    } else if (enabled && hasStartedOnce) {
+      startMusic()
     }
   })
 }

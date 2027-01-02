@@ -49,6 +49,29 @@ export function getAudioContext(): AudioContext | null {
   return context
 }
 
+/** Creates/resumes the shared AudioContext inside a user gesture. */
+export function unlockAudio(): AudioContext | null {
+  const AudioCtx =
+    window.AudioContext ??
+    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  if (!AudioCtx) return null
+  if (!context) {
+    try {
+      context = new AudioCtx()
+      master = context.createGain()
+      master.gain.value = MASTER_VOLUME
+      master.connect(context.destination)
+    } catch {
+      context = null
+      return null
+    }
+  }
+  if (context.state === 'suspended') {
+    void context.resume().catch(() => {})
+  }
+  return context
+}
+
 export function isMuted(): boolean {
   return muted
 }
@@ -67,24 +90,7 @@ export function attachSoundUnlock(): void {
   unlockAttached = true
 
   const unlock = () => {
-    const AudioCtx =
-      window.AudioContext ??
-      (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-    if (!AudioCtx) return
-    if (!context) {
-      try {
-        context = new AudioCtx()
-        master = context.createGain()
-        master.gain.value = MASTER_VOLUME
-        master.connect(context.destination)
-      } catch {
-        context = null
-        return
-      }
-    }
-    if (context.state === 'suspended') {
-      void context.resume().catch(() => {})
-    }
+    unlockAudio()
   }
 
   // Capture phase so the context unlocks before React's click/key handlers run,

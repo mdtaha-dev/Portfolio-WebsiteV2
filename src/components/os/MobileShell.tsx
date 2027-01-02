@@ -10,7 +10,9 @@ export function MobileShell() {
   const isHome = activeWindow === null || activeWindow === 'welcome'
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-container-lowest">
+    <div
+      className={`${isHome ? 'min-h-screen' : 'h-dvh'} flex flex-col bg-surface-container-lowest`}
+    >
       <TopBar compact />
 
       {isHome ? (
@@ -26,7 +28,7 @@ export function MobileShell() {
           </footer>
         </>
       ) : (
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 min-h-0 flex flex-col">
           <ActiveWindow key={activeWindow} id={activeWindow} mode="mobile" />
         </div>
       )}

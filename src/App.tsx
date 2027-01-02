@@ -1,29 +1,39 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence, MotionConfig } from 'motion/react'
+import { MotionConfig } from 'motion/react'
 import { BootScreen } from './components/os/BootScreen'
 import { DesktopShell } from './components/os/DesktopShell'
 import { MobileShell } from './components/os/MobileShell'
 import { WindowManagerProvider } from './hooks/useWindowManager'
 import { useMediaQuery } from './hooks/useMediaQuery'
-import { attachMusic } from './lib/music'
-import { attachSoundUnlock } from './lib/sound'
+import { attachMusic, isMusicEnabled, startMusic } from './lib/music'
+import { attachSoundUnlock, isMuted, unlockAudio } from './lib/sound'
 
 const BOOT_KEY = 'tahaos.booted.v1'
 
+function shouldShowEntry(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    if (window.localStorage.getItem(BOOT_KEY) === '1') return false
+  } catch {
+    // ignore storage errors
+  }
+  // Skip the entry screen when both music and sound are turned off.
+  return !(isMuted() && !isMusicEnabled())
+}
+
 export default function App() {
   const isDesktop = useMediaQuery('(min-width: 768px)')
-  const [booting, setBooting] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return window.localStorage.getItem(BOOT_KEY) !== '1'
-  })
+  const [showEntry, setShowEntry] = useState(shouldShowEntry)
 
-  const finishBoot = useCallback(() => {
+  const enterDesktop = useCallback(() => {
     try {
       window.localStorage.setItem(BOOT_KEY, '1')
     } catch {
       // ignore
     }
-    setBooting(false)
+    unlockAudio()
+    startMusic()
+    setShowEntry(false)
   }, [])
 
   useEffect(() => {
@@ -31,24 +41,11 @@ export default function App() {
     attachMusic()
   }, [])
 
-  useEffect(() => {
-    if (!booting) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        e.stopPropagation()
-        finishBoot()
-      }
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
-  }, [booting, finishBoot])
-
   return (
     <MotionConfig reducedMotion="user">
       <WindowManagerProvider>
         {isDesktop ? <DesktopShell /> : <MobileShell />}
-        <AnimatePresence>{booting && <BootScreen onDone={finishBoot} />}</AnimatePresence>
+        {showEntry && <BootScreen onEnter={enterDesktop} />}
       </WindowManagerProvider>
     </MotionConfig>
   )

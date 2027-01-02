@@ -1,15 +1,15 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { profile } from '../../data/profile'
 import { ui } from '../../data/ui'
 import { useISTClock } from '../../hooks/useISTClock'
-import { isMusicEnabled, setMusicEnabled } from '../../lib/music'
+import { isMusicPlaying, setMusicEnabled, subscribeMusic } from '../../lib/music'
 import { isMuted, playSound, setMuted } from '../../lib/sound'
 import { Icon } from '../ui/Icon'
 
 export function TopBar({ compact = false }: { compact?: boolean }) {
   const clock = useISTClock(!compact)
   const [muted, setMutedState] = useState(isMuted)
-  const [musicOn, setMusicOn] = useState(isMusicEnabled)
+  const musicOn = useSyncExternalStore(subscribeMusic, isMusicPlaying, () => false)
 
   const toggleMute = () => {
     const next = !muted
@@ -19,9 +19,9 @@ export function TopBar({ compact = false }: { compact?: boolean }) {
   }
 
   const toggleMusic = () => {
-    const next = !musicOn
-    setMusicOn(next)
-    setMusicEnabled(next)
+    // Reflect real playback: if music is enabled but hasn't started yet, this
+    // click starts it instead of switching it off.
+    setMusicEnabled(!musicOn)
   }
 
   return (

@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
+import { ui } from '../../data/ui'
 import { EASE_OUT } from '../../lib/motion'
+
+const BOOT_KEY = 'tahaos.booted.v1'
 
 const BOOT_LINES = [
   '> booting tahaOS v1.0 ...',
@@ -9,43 +12,74 @@ const BOOT_LINES = [
   '> ready.',
 ]
 
-export function BootScreen({ onDone }: { onDone: () => void }) {
+function isFirstVisit(): boolean {
+  try {
+    return window.localStorage.getItem(BOOT_KEY) !== '1'
+  } catch {
+    return true
+  }
+}
+
+export function BootScreen({ onEnter }: { onEnter: () => void }) {
   const reduce = useReducedMotion()
-  const [lines, setLines] = useState(0)
+  const [firstVisit] = useState(isFirstVisit)
+  const animateBoot = firstVisit && !reduce
+  const [lines, setLines] = useState(() => (animateBoot ? 0 : BOOT_LINES.length))
+  const [showButton, setShowButton] = useState(() => !animateBoot)
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    if (reduce) {
-      onDone()
-      return
-    }
+    if (!animateBoot) return
     const timers = [
       window.setTimeout(() => setLines(1), 120),
       window.setTimeout(() => setLines(2), 420),
       window.setTimeout(() => setLines(3), 720),
       window.setTimeout(() => setLines(4), 1000),
-      window.setTimeout(onDone, 1700),
+      window.setTimeout(() => setShowButton(true), 1150),
     ]
     return () => timers.forEach(window.clearTimeout)
-  }, [onDone, reduce])
+  }, [animateBoot])
 
-  if (reduce) return null
+  useEffect(() => {
+    if (showButton) buttonRef.current?.focus({ preventScroll: true })
+  }, [showButton])
+
+  const enterButton = (
+    <button
+      ref={buttonRef}
+      type="button"
+      onClick={onEnter}
+      className="min-h-11 border-2 border-terminal-fg bg-terminal-success text-ink rounded-md px-xl py-sm font-label text-label-lg hover:bg-terminal-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-success"
+    >
+      {ui.controls.enterDesktop}
+    </button>
+  )
+
+  // Returning visitors and reduced-motion users get a plain entry screen with
+  // no boot animation and no motion components.
+  if (!animateBoot) {
+    return (
+      <div
+        className="fixed inset-0 z-50 bg-ink text-terminal-fg flex items-center justify-center p-lg"
+        role="dialog"
+        aria-modal="true"
+        aria-label={ui.aria.entryScreen}
+      >
+        <div className="w-full max-w-sm border-2 border-terminal-fg bg-terminal-bg rounded-md os-window-shadow p-xl flex flex-col items-center gap-lg">
+          <span className="font-label text-label-lg">{ui.brand}</span>
+          {enterButton}
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <motion.div
+    <div
       className="fixed inset-0 z-50 bg-ink text-terminal-fg flex items-center justify-center p-lg"
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.2, ease: EASE_OUT } }}
-      aria-label="Boot screen"
-      role="status"
+      role="dialog"
+      aria-modal="true"
+      aria-label={ui.aria.entryScreen}
     >
-      <button
-        type="button"
-        onClick={onDone}
-        className="absolute top-lg right-lg font-label text-label-md border-2 border-terminal-fg px-md py-xs rounded-md hover:bg-terminal-fg hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-success"
-      >
-        Skip
-      </button>
-
       <div className="w-full max-w-lg border-2 border-terminal-fg bg-terminal-bg rounded-md os-window-shadow overflow-hidden">
         <div className="px-md py-xs border-b-2 border-terminal-fg font-label text-label-sm flex items-center justify-between">
           <span>tahaOS boot</span>
@@ -63,14 +97,18 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
               {line}
             </motion.p>
           ))}
-          <motion.span
-            className="w-2 h-4 bg-terminal-success inline-block"
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
-            aria-hidden="true"
-          />
+          {showButton ? (
+            <div className="pt-sm">{enterButton}</div>
+          ) : (
+            <motion.span
+              className="w-2 h-4 bg-terminal-success inline-block"
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
+              aria-hidden="true"
+            />
+          )}
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
