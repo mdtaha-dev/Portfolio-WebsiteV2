@@ -70,7 +70,7 @@ export function DesktopIcon({
     if (!drag || drag.pointerId !== event.pointerId || !onDrag) return
     const dx = event.clientX - drag.startX
     const dy = event.clientY - drag.startY
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag.moved = true
+    if (Math.hypot(dx, dy) > 3) drag.moved = true
     if (drag.moved) {
       onDrag(item.id, { x: drag.origin.x + dx, y: drag.origin.y + dy })
     }

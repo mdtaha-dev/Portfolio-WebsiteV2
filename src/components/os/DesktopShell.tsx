@@ -9,7 +9,7 @@ import { IconRail } from './IconRail'
 import { Taskbar } from './Taskbar'
 import { TopBar } from './TopBar'
 
-const ICON_STORAGE_KEY = 'tahaos.iconPositions.v1'
+const ICON_STORAGE_KEY = 'tahaos.iconPositions.v2'
 const ICON_WIDTH = 112
 const ICON_HEIGHT = 104
 const STAGE_PADDING_Y = 24
@@ -172,15 +172,11 @@ export function DesktopShell() {
     }
   }, [])
 
+  // Only measure the starting point here. The icon is detached and saved by
+  // moveIcon on the first pointer move beyond the drag threshold, so a plain
+  // click never persists a position.
   const beginIconDrag = useCallback(
-    (id: WindowId, rect: DOMRect): Point => {
-      const origin = clamp(rectToStage(rect), 'icon')
-      const next = { ...iconPositionsRef.current, [id]: origin }
-      iconPositionsRef.current = next
-      setIconPositions(next)
-      saveIconPositions(next)
-      return origin
-    },
+    (_id: WindowId, rect: DOMRect): Point => clamp(rectToStage(rect), 'icon'),
     [clamp, rectToStage],
   )
 
